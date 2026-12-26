@@ -405,7 +405,7 @@
 <style>
 /* Menu lateral (drawer) — abre so na lateral, sem tomar a tela */
 .btn-hamb{border:0;background:transparent;cursor:pointer;padding:.55rem;margin-right:.15rem;border-radius:.6rem}
-.btn-hamb span{display:block;width:30px;height:4px;background:var(--verde-escuro,#1E4A38);margin:6px 0;border-radius:3px}
+.btn-hamb span{display:block;width:30px;height:4px;background:#84C225;margin:6px 0;border-radius:3px}
 .menu{position:fixed!important;top:0;left:0;height:100dvh;width:min(320px,82vw);z-index:90;
   background:linear-gradient(165deg,#1E4A38,#143325);flex-direction:column;flex-wrap:nowrap!important;
   align-items:stretch;gap:.4rem;padding:5.2rem 1.1rem 1.4rem;margin:0!important;
@@ -416,7 +416,8 @@
 .menu button{text-align:left;background:rgba(255,255,255,.08)!important;color:#fff!important;
   border-radius:.8rem!important;padding:.95rem 1rem!important;font-size:1rem!important;min-height:3rem}
 .menu button[aria-current="page"]{background:#84C225!important;color:#143325!important}
-.fundo-menu{position:fixed;inset:0;background:rgba(10,25,17,.45);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.topo{z-index:95!important}
+.fundo-menu{position:fixed;inset:0;background:rgba(10,25,17,.28);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
 .fundo-menu.aberto{opacity:1;pointer-events:auto}
 </style>
 </head>
