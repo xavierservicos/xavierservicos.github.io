@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techno Car Centro Automotivo — Mário Campos/MG</title>
+<meta name="description" content="Mecânica geral, injeção eletrônica, alinhamento e balanceamento em Mário Campos/MG. Cuidando de você através do seu carro.">
+<style>
+:root{--preto:#0a0a0c;--grafite:#141418;--laranja:#ff6a00;--vermelho:#e10600;--amarelo:#ffb800;--branco:#fff;--cinza:#b9bcc4}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--branco);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.topo{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:rgba(10,10,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid #26262c}
+.logo{font-weight:900;font-size:26px;letter-spacing:1px}.logo span{color:var(--laranja)}
+.menu{display:flex;gap:28px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.menu a:hover{color:var(--laranja)}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--vermelho),var(--laranja));color:#fff;font-weight:900;padding:16px 30px;border-radius:999px;text-transform:uppercase;letter-spacing:1px;box-shadow:0 10px 30px rgba(255,106,0,.35);border:0;cursor:pointer;font-size:15px}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;border:2px solid #fff;box-shadow:none}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:150px 5vw 90px;position:relative;background:
+ radial-gradient(900px 500px at 85% 15%,rgba(255,106,0,.35),transparent 60%),
+ radial-gradient(700px 500px at 8% 90%,rgba(225,6,0,.28),transparent 60%),
+ linear-gradient(160deg,#101014,#0a0a0c 55%,#1a0d05)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(45deg,var(--amarelo) 0 26px,#111 26px 52px)}
+.selo{display:inline-block;width:max-content;border:2px solid var(--laranja);color:var(--laranja);font-weight:900;letter-spacing:3px;padding:9px 18px;border-radius:999px;font-size:13px;text-transform:uppercase;margin-bottom:28px}
+h1{font-size:clamp(58px,11vw,150px);line-height:.92;font-weight:900;text-transform:uppercase;letter-spacing:-2px}
+h1 .grad{background:linear-gradient(90deg,var(--amarelo),var(--laranja),var(--vermelho));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;color:var(--cinza);font-size:clamp(18px,2.4vw,24px);line-height:1.5;margin:30px 0 40px}
+.hero p strong{color:#fff}
+.acoes{display:flex;gap:16px;flex-wrap:wrap}
+.faixa{background:linear-gradient(90deg,var(--vermelho),var(--laranja));overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) scale(1.03)}
+.faixa div{display:flex;gap:48px;white-space:nowrap;font-weight:900;text-transform:uppercase;letter-spacing:2px;animation:corre 22s linear infinite;width:max-content}
+@keyframes corre{to{transform:translateX(-50%)}}
+section{padding:100px 5vw}
+.rotulo{color:var(--laranja);font-weight:900;letter-spacing:4px;text-transform:uppercase;font-size:13px;margin-bottom:16px}
+h2{font-size:clamp(38px,6vw,72px);font-weight:900;text-transform:uppercase;line-height:1;margin-bottom:22px}
+.sub{color:var(--cinza);font-size:19px;line-height:1.6;max-width:720px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:54px}
+.card{background:var(--grafite);border:1px solid #26262c;border-radius:22px;padding:34px;transition:.25s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(var(--amarelo),var(--vermelho))}
+.card:hover{transform:translateY(-6px);border-color:var(--laranja)}
+.card .ico{font-size:42px;margin-bottom:18px}
+.card h3{font-size:24px;text-transform:uppercase;margin-bottom:12px}
+.card p{color:var(--cinza);line-height:1.6}
+.card a{display:inline-block;margin-top:20px;color:var(--laranja);font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:54px}
+.num{background:linear-gradient(150deg,#1c1005,#141418);border:1px solid #33200f;border-radius:22px;padding:34px;text-align:center}
+.num b{font-size:46px;color:var(--laranja);display:block}
+.num span{color:var(--cinza);text-transform:uppercase;letter-spacing:1px;font-size:13px;font-weight:700}
+.agendar{background:linear-gradient(150deg,#160a02,#0a0a0c 60%);border-top:1px solid #26262c;border-bottom:1px solid #26262c}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:44px;max-width:980px}
+label{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--cinza);display:block;margin-bottom:8px}
+input,select{width:100%;padding:16px;border-radius:14px;border:1px solid #33333b;background:#101014;color:#fff;font-size:16px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:44px}
+.info .card p{font-size:18px;color:#fff;line-height:1.7}
+.info .card p small{color:var(--cinza);display:block;font-size:15px}
+footer{padding:56px 5vw 110px;border-top:1px solid #26262c;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--cinza)}
+footer .logo{color:#fff}
+.wa{position:fixed;right:22px;bottom:22px;z-index:20;background:#22c55e;color:#fff;font-weight:900;padding:16px 24px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+@media(max-width:760px){.menu{display:none}.hero{padding-top:120px}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="logo" href="#">TECHNO<span>CAR</span></a>
+  <nav class="menu">
+    <a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#onde">Onde estamos</a>
+    <a href="https://www.instagram.com/technocaroficina" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <a class="btn" href="https://wa.me/5531993282596?text=Ol%C3%A1!%20Quero%20agendar%20um%20servi%C3%A7o%20na%20Techno%20Car." target="_blank" rel="noopener">Agendar</a>
+</header>
+
+<main class="hero">
+  <span class="selo">Centro Automotivo · Mário Campos/MG</span>
+  <h1>Seu carro<br>em <span class="grad">boas mãos.</span></h1>
+  <p>Mecânica geral, injeção eletrônica, alinhamento e balanceamento. <strong>“Cuidando de você através do seu carro.”</strong></p>
+  <div class="acoes">
+    <a class="btn" href="#agendar">Agendar revisão →</a>
+    <a class="btn ghost" href="#servicos">Ver serviços</a>
+  </div>
+</main>
+
+<div class="faixa" aria-hidden="true"><div>
+  <span>Mecânica geral ✦</span><span>Injeção eletrônica ✦</span><span>Alinhamento e balanceamento ✦</span><span>Freios ✦</span><span>Câmbio automático ✦</span><span>Revisão periódica ✦</span>
+  <span>Mecânica geral ✦</span><span>Injeção eletrônica ✦</span><span>Alinhamento e balanceamento ✦</span><span>Freios ✦</span><span>Câmbio automático ✦</span><span>Revisão periódica ✦</span>
+</div></div>
+
+<section id="servicos">
+  <p class="rotulo">O que fazemos</p>
+  <h2>Serviços da oficina</h2>
+  <p class="sub">Diagnóstico com equipamento adequado, orçamento aprovado por você antes do serviço e cuidado de verdade com o seu veículo.</p>
+  <div class="grade">
+    <article class="card"><div class="ico">🔧</div><h3>Mecânica geral</h3><p>Manutenção e reparo completo do seu carro, com avaliação antes de qualquer troca de peça.</p><a href="#agendar">Agendar →</a></article>
+    <article class="card"><div class="ico">💻</div><h3>Injeção eletrônica</h3><p>Diagnóstico eletrônico para encontrar a causa do problema, sem achismo.</p><a href="#agendar">Agendar →</a></article>
+    <article class="card"><div class="ico">🎯</div><h3>Alinhamento e balanceamento</h3><p>Direção firme, pneu gastando por igual e carro andando reto na estrada.</p><a href="#agendar">Agendar →</a></article>
+    <article class="card"><div class="ico">🛞</div><h3>Freios</h3><p>Desempeno e retífica de disco de freio para uma frenagem suave, eficiente e segura.</p><a href="#agendar">Agendar →</a></article>
+    <article class="card"><div class="ico">⚙️</div><h3>Câmbio automático</h3><p>Troca completa do fluido ATF com equipamento próprio, precisão e segurança.</p><a href="#agendar">Agendar →</a></article>
+    <article class="card"><div class="ico">🚗</div><h3>Revisão periódica</h3><p>Correia, filtros, ar-condicionado e itens de segurança conferidos antes da estrada.</p><a href="#agendar">Agendar →</a></article>
+  </div>
+  <div class="numeros">
+    <div class="num"><b>Seg–Sex</b><span>8h às 18h</span></div>
+    <div class="num"><b>MG-040</b><span>Rodovia, nº 343</span></div>
+    <div class="num"><b>@technocaroficina</b><span>Instagram da oficina</span></div>
+  </div>
+</section>
+
+<section class="agendar" id="agendar">
+  <p class="rotulo">Agende pelo WhatsApp</p>
+  <h2>Marque seu horário</h2>
+  <p class="sub">Preencha rapidinho: a mensagem já chega pronta no WhatsApp da oficina.</p>
+  <form id="form">
+    <div><label for="nome">Seu nome</label><input id="nome" required placeholder="Ex.: João Silva"></div>
+    <div><label for="carro">Seu carro</label><input id="carro" placeholder="Ex.: Gol 2019"></div>
+    <div><label for="servico">Serviço</label>
+      <select id="servico">
+        <option>Mecânica geral</option><option>Injeção eletrônica</option>
+        <option>Alinhamento e balanceamento</option><option>Freios</option>
+        <option>Troca de fluido do câmbio automático</option><option>Revisão periódica</option><option>Outro</option>
+      </select></div>
+    <div><label for="dia">Dia</label>
+      <select id="dia"><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
+    <div><label for="hora">Horário</label>
+      <select id="hora"><option>8h</option><option>9h</option><option>10h</option><option>11h</option><option>13h</option><option>14h</option><option>15h</option><option>16h</option><option>17h</option></select></div>
+    <div style="align-self:end"><button class="btn" type="submit" style="width:100%">Enviar no WhatsApp →</button></div>
+  </form>
+</section>
+
+<section id="onde">
+  <p class="rotulo">Onde estamos</p>
+  <h2>Passa aqui na oficina</h2>
+  <div class="info">
+    <article class="card"><h3>📍 Endereço</h3><p>Rod. MG-040, 343<small>Mário Campos — MG · CEP 32470-000</small></p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Techno+Car+Centro+Automotivo+Rod.+MG-040+343+M%C3%A1rio+Campos+MG" target="_blank" rel="noopener">Como chegar →</a></article>
+    <article class="card"><h3>🕗 Horários</h3><p>Segunda a sexta<small>8h às 18h</small></p></article>
+    <article class="card"><h3>📲 Contato</h3><p>(31) 99328-2596<small>WhatsApp · @technocaroficina no Instagram</small></p>
+      <a href="https://wa.me/5531993282596" target="_blank" rel="noopener">Chamar no WhatsApp →</a></article>
+  </div>
+</section>
+
+<footer>
+  <div><div class="logo">TECHNO<span style="color:var(--laranja)">CAR</span></div>
+  <p>Centro Automotivo · Cuidando de você através do seu carro.</p></div>
+  <p>Rod. MG-040, 343 — Mário Campos/MG<br>Seg a sex, 8h às 18h · (31) 99328-2596</p>
+</footer>
+
+<a class="wa" href="https://wa.me/5531993282596?text=Ol%C3%A1!%20Quero%20agendar%20um%20servi%C3%A7o%20na%20Techno%20Car." target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var nome=document.getElementById('nome').value.trim();
+  var carro=document.getElementById('carro').value.trim();
+  var servico=document.getElementById('servico').value;
+  var dia=document.getElementById('dia').value;
+  var hora=document.getElementById('hora').value;
+  var msg='Olá! Sou '+nome+(carro?' ('+carro+')':'')+'. Quero agendar: '+servico+', '+dia+' às '+hora+'. Pode confirmar?';
+  window.open('https://wa.me/5531993282596?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>
