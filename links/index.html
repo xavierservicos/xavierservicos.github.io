@@ -407,10 +407,15 @@
       .btn-quote .btn-arrow{background:var(--xs-dark); color:#fff}
       /* CTA principal (WhatsApp) com anel lima: ousadia num ponto só */
       .links .btn-whats{box-shadow:0 18px 36px rgba(0,0,0,.28), 0 0 0 3px rgba(132,194,37,.55)}
+      /* movimento suave do card "Chama no WhatsApp" (pedido 29/12/2026):
+         flutuação leve e contínua, sem tremida nem bounce */
+      .links .btn-whats{animation:xs-wa-flutua 3.2s ease-in-out infinite; will-change:transform}
+      .links .btn-whats:hover,.links .btn-whats:focus-visible,.links .btn-whats:active{animation-play-state:paused}
+      @keyframes xs-wa-flutua{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.01)}}
       footer{color:rgba(255,255,255,.76)}
       footer strong{color:rgba(255,255,255,.92)}
       @media (hover:none){ .btn:hover{transform:none} }
-      @media (prefers-reduced-motion:reduce){ .btn{transition:none} }
+      @media (prefers-reduced-motion:reduce){ .btn{transition:none} .links .btn-whats{animation:none} }
     </style>
   <link rel="canonical" href="https://xavierservicos.github.io/links/" />
 <meta name="robots" content="index,follow" />

@@ -489,12 +489,17 @@ section[id]{ scroll-margin-top:6.5rem; }
 .hero .pontos button::after{ content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:.65rem; height:.65rem; border-radius:999px; background:rgba(255,255,255,.5); transition:width var(--transicao), background var(--transicao); }
 .hero .pontos button.ativo{ width:2.75rem; background:transparent; }
 .hero .pontos button.ativo::after{ width:2rem; background:var(--lima); }
-/* uma animação deliberada: anel do WhatsApp flutuante */
+/* movimento suave do card de chamar no WhatsApp (pedido 29/12/2026):
+   flutuação leve e contínua, sem tremida nem bounce */
+.wa-flut{ animation:xs-wa-flutua 3.2s ease-in-out infinite; will-change:transform; }
+.wa-flut:hover,.wa-flut:focus-visible,.wa-flut:active{ animation-play-state:paused; }
+@keyframes xs-wa-flutua{ 0%,100%{ transform:translateY(0) scale(1); } 50%{ transform:translateY(-5px) scale(1.02); } }
+/* anel lima acompanhando o movimento */
 .wa-flut::after{ content:""; position:absolute; inset:-6px; border-radius:50%; border:2px solid rgba(132,194,37,.65); animation:xs-wa-anel 2.4s ease-out infinite; pointer-events:none; }
 @keyframes xs-wa-anel{ 0%{ transform:scale(.82); opacity:.9; } 70%{ opacity:0; } 100%{ transform:scale(1.25); opacity:0; } }
 .rodape-base p{ color:rgba(255,255,255,.78); }
 @media (prefers-reduced-motion:reduce){
-  .wa-flut::after{ animation:none; }
+  .wa-flut,.wa-flut::after{ animation:none; }
   .btn,.card-servico,.card-servico img.foto,.menu{ transition:none; }
   html{ scroll-behavior:auto; }
 }
