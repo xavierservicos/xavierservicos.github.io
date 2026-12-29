@@ -455,6 +455,49 @@
 /* respiro entre seções */
 .secao{padding-top:4.25rem!important;padding-bottom:4.25rem!important}
 @media(min-width:40rem){.secao{padding-top:6rem!important;padding-bottom:6rem!important}}
+
+/* ===== Refinamento frontend-design + ui-ux-pro-max (29/12/2026) =====
+   Tokens XS mantidos; ousadia concentrada no hero (barra lima do slogan
+   + faixa diagonal), resto disciplinado. Toque mínimo 44px, contraste
+   conferido, foco visível, movimento reduzido respeitado. */
+:root{ --raio-card:1.4rem; --sombra-card:0 14px 34px rgba(20,53,39,.14); --transicao:.22s cubic-bezier(.22,.8,.32,1); }
+::selection{ background:var(--lima); color:var(--verde-profundo); }
+.hero h1,h2.titulo{ letter-spacing:-.02em; text-wrap:balance; }
+.lead,.card-servico p,.selo p{ text-wrap:pretty; }
+section[id]{ scroll-margin-top:6.5rem; }
+/* ponto característico: slogan com barra lima, como o selo das artes */
+.hero .slogan{ border-left:.35rem solid var(--lima); padding-left:1rem; }
+.hero .xs-linha{ display:flex; align-items:center; gap:.75rem; }
+.hero .xs-linha::after{ content:""; height:2px; width:3.5rem; background:var(--lima); border-radius:2px; }
+.btn{ transition:transform var(--transicao), box-shadow var(--transicao); -webkit-tap-highlight-color:transparent; }
+.btn:active{ transform:scale(.98); }
+.btn-lima{ box-shadow:0 12px 28px rgba(132,194,37,.35); }
+@media (hover:hover){
+  .btn:hover{ transform:translateY(-2px); }
+  .card-servico:hover{ transform:translateY(-4px); box-shadow:var(--sombra-card); }
+  .card-servico:hover img.foto{ transform:scale(1.04); }
+}
+.card-servico{ transition:transform var(--transicao), box-shadow var(--transicao); }
+.card-servico img.foto{ transition:transform .6s cubic-bezier(.22,.8,.32,1); }
+.card-servico:focus-within{ outline:3px solid var(--lima); outline-offset:3px; }
+/* alvos de toque >= 44px */
+.btn-card{ min-height:2.75rem; }
+.menu-sociais a{ width:2.75rem; height:2.75rem; }
+.rodape .links button,.rodape .links a{ min-height:2.75rem; }
+.hero .pontos{ margin-top:1.25rem; gap:.25rem; }
+.hero .pontos button{ position:relative; width:2.75rem; height:2.75rem; min-height:2.75rem; background:transparent; }
+.hero .pontos button::after{ content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:.65rem; height:.65rem; border-radius:999px; background:rgba(255,255,255,.5); transition:width var(--transicao), background var(--transicao); }
+.hero .pontos button.ativo{ width:2.75rem; background:transparent; }
+.hero .pontos button.ativo::after{ width:2rem; background:var(--lima); }
+/* uma animação deliberada: anel do WhatsApp flutuante */
+.wa-flut::after{ content:""; position:absolute; inset:-6px; border-radius:50%; border:2px solid rgba(132,194,37,.65); animation:xs-wa-anel 2.4s ease-out infinite; pointer-events:none; }
+@keyframes xs-wa-anel{ 0%{ transform:scale(.82); opacity:.9; } 70%{ opacity:0; } 100%{ transform:scale(1.25); opacity:0; } }
+.rodape-base p{ color:rgba(255,255,255,.78); }
+@media (prefers-reduced-motion:reduce){
+  .wa-flut::after{ animation:none; }
+  .btn,.card-servico,.card-servico img.foto,.menu{ transition:none; }
+  html{ scroll-behavior:auto; }
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["LocalBusiness", "ProfessionalService"], "@id": "https://xavierservicos.github.io/#empresa", "name": "Xavier Serviços", "alternateName": "XS Xavier Serviços", "url": "https://xavierservicos.github.io/", "logo": "https://xavierservicos.github.io/assets/favicon.svg", "image": "https://xavierservicos.github.io/assets/og-xavier-servicos.svg", "description": "Limpeza de lotes e quintais, poda de árvores, jardinagem e paisagismo em Esmeraldas e região.", "telephone": "+55-31-97362-8606", "priceRange": "Orçamento gratuito", "address": {"@type": "PostalAddress", "addressLocality": "Esmeraldas", "addressRegion": "MG", "postalCode": "32800-102", "addressCountry": "BR"}, "areaServed": [{"@type": "City", "name": "Esmeraldas"}, {"@type": "AdministrativeArea", "name": "Região de Esmeraldas, MG"}], "sameAs": ["https://www.instagram.com/xavierservicos/"], "contactPoint": {"@type": "ContactPoint", "telephone": "+55-31-97362-8606", "contactType": "orçamento", "areaServed": "BR-MG", "availableLanguage": "pt-BR"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Serviços da Xavier Serviços", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Limpeza de lotes", "url": "https://xavierservicos.github.io/limpeza-de-lotes/", "areaServed": "Esmeraldas e região", "provider": {"@id": "https://xavierservicos.github.io/#empresa"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Poda de árvores", "url": "https://xavierservicos.github.io/poda-de-arvores/", "areaServed": "Esmeraldas e região", "provider": {"@id": "https://xavierservicos.github.io/#empresa"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Jardinagem", "url": "https://xavierservicos.github.io/jardinagem/", "areaServed": "Esmeraldas e região", "provider": {"@id": "https://xavierservicos.github.io/#empresa"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Limpeza de quintais", "url": "https://xavierservicos.github.io/limpeza-de-quintais/", "areaServed": "Esmeraldas e região", "provider": {"@id": "https://xavierservicos.github.io/#empresa"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Empresas e condomínios", "url": "https://xavierservicos.github.io/empresas-e-condominios/", "areaServed": "Esmeraldas e região", "provider": {"@id": "https://xavierservicos.github.io/#empresa"}}}]}}, {"@type": "WebSite", "@id": "https://xavierservicos.github.io/#site", "url": "https://xavierservicos.github.io/", "name": "Xavier Serviços", "inLanguage": "pt-BR", "publisher": {"@id": "https://xavierservicos.github.io/#empresa"}}, {"@type": "WebPage", "@id": "https://xavierservicos.github.io/#pagina", "url": "https://xavierservicos.github.io/", "name": "Limpeza de lotes, poda e jardinagem em Esmeraldas | Xavier Serviços", "isPartOf": {"@id": "https://xavierservicos.github.io/#site"}, "about": {"@id": "https://xavierservicos.github.io/#empresa"}, "inLanguage": "pt-BR"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://xavierservicos.github.io/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vocês atendem quais lugares?", "acceptedAnswer": {"@type": "Answer", "text": "Atendemos Esmeraldas, MG, e região. Envie seu bairro pelo WhatsApp para confirmar o atendimento no seu endereço."}}, {"@type": "Question", "name": "O orçamento é gratuito?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O orçamento é gratuito e sem compromisso. Você pode enviar fotos do lote, quintal ou árvore pelo WhatsApp para começar a avaliação."}}, {"@type": "Question", "name": "Quais serviços a Xavier Serviços faz?", "acceptedAnswer": {"@type": "Answer", "text": "Limpeza de lotes, poda de árvores, jardinagem, limpeza de quintais e segurança, atividades paisagísticas e manutenção de áreas verdes para empresas e condomínios."}}, {"@type": "Question", "name": "Como peço um orçamento?", "acceptedAnswer": {"@type": "Answer", "text": "Chame no WhatsApp (31) 97362-8606, diga o serviço e o bairro e, se puder, envie fotos do local. A equipe avalia e combina os próximos passos."}}, {"@type": "Question", "name": "Vocês atendem empresas e condomínios?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Fazemos manutenção de áreas verdes, limpeza de lotes e poda para empresas e condomínios em Esmeraldas e região, com orçamento pelo WhatsApp."}}]}]}</script>
 </head>
