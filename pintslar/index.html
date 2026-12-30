@@ -8,6 +8,8 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#C4532E">
 <link rel="canonical" href="https://xavierservicos.github.io/pintslar/">
+<link rel="preconnect" href="https://dropi.xpto.app">
+<link rel="preconnect" href="https://empreender.nyc3.cdn.digitaloceanspaces.com">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PintsLar">
 <meta property="og:locale" content="pt_BR">
@@ -54,7 +56,7 @@ table{width:100%;border-collapse:collapse;margin:16px 0}th,td{text-align:left;pa
 .vazio{text-align:center;color:var(--cinza);border:1px dashed var(--borda);border-radius:16px;padding:40px 20px;margin:20px 0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.kpi{background:var(--superficie);border-radius:16px;padding:20px}.kpi b{font-size:1.6rem;display:block}
 .produto-topo{display:grid;gap:20px}@media(min-width:760px){.produto-topo{grid-template-columns:1fr 1fr}}
-.produto-topo img{width:100%;border-radius:16px;border:1px solid var(--borda)}
+.produto-topo>div>img{width:100%;border-radius:16px;border:1px solid var(--borda)}
 .preco-grande{font-size:2rem;font-weight:800}
 .flutuante{position:fixed;left:16px;right:16px;bottom:16px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 @media(min-width:760px){.flutuante{display:none}}
@@ -297,6 +299,78 @@ button:active,.btn:active{transform:scale(.97)}
   .pin-card{transition:none}
 }
 
+
+/* ===== Fotos de produto (30/12/2026, pedido do Gustavo) =====
+   Foto oficial inteira, sem cortar produto nem texto da arte:
+   moldura quadrada consistente, fundo desfocado da própria foto
+   (branco/terracota da loja quando não há foto), lupa no toque. */
+.foto-produto{position:relative;display:block;width:100%;aspect-ratio:1/1;
+  padding:0;border:0;border-radius:0;overflow:hidden;cursor:zoom-in;
+  background:linear-gradient(180deg,#FFF7F1,#fff);isolation:isolate}
+.foto-produto::before{content:"";position:absolute;inset:-24px;z-index:-1;
+  background-image:var(--foto-fundo,none);background-size:cover;
+  background-position:center;filter:blur(22px) saturate(1.05);opacity:.55}
+.foto-produto img{width:100%;height:100%;display:block;object-fit:contain;
+  aspect-ratio:auto;background:transparent}
+.foto-lupa{position:absolute;right:10px;bottom:10px;width:44px;height:44px;
+  border-radius:50%;background:rgba(255,255,255,.94);color:var(--terra-esc);
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(17,17,17,.18);pointer-events:none}
+.pin-card .foto-produto{border-bottom:1px solid var(--borda)}
+@media(hover:hover) and (pointer:fine){
+  .foto-produto img{transition:transform 320ms var(--ease-out)}
+  .pin-card:hover .foto-produto img{transform:scale(1.03)}}
+/* Rotação: foto inteira em 4/3, sem corte lateral */
+.rotacao-slide .foto-produto{aspect-ratio:4/3;height:100%;min-height:220px}
+.rotacao-slide .foto-produto img{min-height:0;max-height:none}
+@media(max-width:699px){.rotacao-slide .foto-produto{min-height:0}}
+/* Página do produto: galeria grande + miniaturas */
+.galeria-produto{display:grid;gap:10px;align-content:start}
+.galeria-principal{border:1px solid var(--borda);border-radius:20px;
+  overflow:hidden;background:#fff}
+.galeria-principal .foto-produto{aspect-ratio:1/1}
+.galeria-principal .foto-produto img{transition:transform 320ms var(--ease-out)}
+.galeria-principal .foto-produto.detalhe img{transform:scale(1.75)}
+.galeria-dica{margin:0;color:var(--cinza);font-size:.9rem;font-weight:600;
+  text-align:center}
+.galeria-miniaturas{display:flex;gap:10px;flex-wrap:wrap}
+.galeria-miniatura{width:72px;height:72px;min-height:72px;padding:0;
+  border-radius:14px;overflow:hidden;border:2px solid var(--borda);
+  background:linear-gradient(180deg,#FFF7F1,#fff);position:relative}
+.galeria-miniatura img{width:100%;height:100%;object-fit:contain;display:block}
+.galeria-miniatura.detalhe img{transform:scale(1.75)}
+.galeria-miniatura[aria-pressed="true"]{border-color:var(--terra);
+  box-shadow:0 0 0 1px var(--terra)}
+.galeria-miniatura span{position:absolute;left:0;right:0;bottom:0;
+  background:rgba(17,17,17,.72);color:#fff;font-size:.68rem;font-weight:700;
+  padding:2px 0;text-align:center}
+/* Relacionados e sugestões: foto inteira, fundo limpo */
+.sugestoes img,.mini-item img,.miniatura{object-fit:contain;
+  background:#FFF7F1}
+/* Lightbox: tela cheia, toque amplia, arrasta quando ampliado */
+.lightbox{position:fixed;inset:0;z-index:40;background:rgba(17,17,17,.94);
+  display:grid;grid-template-rows:auto 1fr auto;overscroll-behavior:contain;
+  animation:fundo-entra 180ms ease}
+.lightbox-topo{display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  color:#fff;font-weight:700}
+.lightbox-fechar{width:48px;height:48px;min-height:48px;padding:0;
+  border-radius:50%;background:rgba(255,255,255,.14);color:#fff;
+  font-size:1.5rem;line-height:1;flex:0 0 48px}
+.lightbox-palco{overflow:hidden;display:grid;place-items:center;
+  touch-action:none;padding:8px}
+.lightbox-palco img{max-width:100%;max-height:100%;object-fit:contain;
+  border-radius:12px;background:#fff;user-select:none;
+  -webkit-user-drag:none;transition:transform 240ms var(--ease-out);
+  cursor:zoom-in}
+.lightbox-palco img.ampliada{cursor:grab;transition:none}
+.lightbox-dica{color:#EDEDED;text-align:center;margin:0;
+  padding:10px 16px calc(16px + env(safe-area-inset-bottom));
+  font-size:.92rem;font-weight:600}
+@media (prefers-reduced-motion:reduce){
+  .foto-produto img,.galeria-principal .foto-produto img,
+  .lightbox,.lightbox-palco img{transition:none;animation:none}}
+
 </style>
 </head>
 <body>
@@ -436,6 +510,8 @@ button:active,.btn:active{transform:scale(.97)}
   function produtoPublico(p) {
     return { id: p.id, nome: p.nome, categoria: p.categoria, preco: p.preco,
       descricao: p.descricao || '', foto: p.foto || '',
+      fotos: (p.fotos && p.fotos.length ? p.fotos.slice()
+        : (p.foto ? [p.foto] : [])),
       prazoDias: p.prazoDias || null, origem: p.origem || '',
       medidas: p.medidas || '', status: p.status,
       semFotoAviso: !!p.semFotoAviso };
@@ -1003,6 +1079,144 @@ window.PintsLarCatalogoPublico = [
     });
   }
 
+
+  // ---------- Fotos de produto: inteira, lupa e galeria ----------
+  var LUPA = '<span class="foto-lupa" aria-hidden="true"><svg viewBox="0 0 24 24" ' +
+    'width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" ' +
+    'stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>' +
+    '<path d="M11 8v6M8 11h6"/></svg></span>';
+  function fotosDe(p) {
+    return (p.fotos && p.fotos.length) ? p.fotos : (p.foto ? [p.foto] : []);
+  }
+  // Moldura quadrada com a foto oficial inteira (contain) sobre fundo
+  // desfocado dela mesma: nada do produto é cortado.
+  function htmlFoto(p, op) {
+    op = op || {};
+    var foto = op.foto || p.foto;
+    if (!foto) return op.semFoto || '';
+    return '<button type="button" class="foto-produto' +
+      (op.classe ? ' ' + op.classe : '') + '" data-zoom="' + esc(foto) +
+      '" data-zoom-nome="' + esc(p.nome) + '" aria-label="Ampliar foto de ' +
+      esc(p.nome) + '" style="--foto-fundo:url(&quot;' + esc(foto) +
+      '&quot;)"><img src="' + esc(foto) + '" alt="' + esc(p.nome) +
+      ' — ' + esc(p.categoria || 'PintsLar') + '" width="800" height="800" ' +
+      'loading="' + (op.prioritaria ? 'eager' : 'lazy') + '" decoding="async"' +
+      (op.prioritaria ? ' fetchpriority="high"' : '') +
+      ' draggable="false">' + LUPA + '</button>';
+  }
+  function ligarZoom(raiz) {
+    (raiz || document).querySelectorAll('[data-zoom]').forEach(function (b) {
+      if (b.dataset.zoomLigado) return;
+      b.dataset.zoomLigado = '1';
+      b.addEventListener('click', function () {
+        abrirLightbox(b.dataset.zoom, b.dataset.zoomNome, b);
+      });
+    });
+  }
+
+  // Miniaturas: cada foto oficial + vista de detalhe (mesma foto,
+  // aproximada) — sem inventar imagem nova.
+  function htmlMiniaturas(p) {
+    var fotos = fotosDe(p);
+    if (!fotos.length) return '';
+    var itens = fotos.map(function (f, i) {
+      return { foto: f, detalhe: false,
+        rotulo: fotos.length > 1 ? 'Foto ' + (i + 1) : 'Inteira' };
+    });
+    itens.push({ foto: fotos[0], detalhe: true, rotulo: 'Detalhe' });
+    return '<div class="galeria-miniaturas" role="group" ' +
+      'aria-label="Vistas da foto do produto">' + itens.map(function (v, i) {
+        return '<button type="button" class="galeria-miniatura' +
+          (v.detalhe ? ' detalhe' : '') + '" data-vista="' + esc(v.foto) +
+          '" data-detalhe="' + (v.detalhe ? '1' : '') +
+          '" aria-pressed="' + (i ? 'false' : 'true') +
+          '" aria-label="Ver ' + esc(v.rotulo.toLowerCase()) + ' de ' +
+          esc(p.nome) + '"><img src="' + esc(v.foto) + '" alt="" ' +
+          'width="144" height="144" loading="lazy" decoding="async" ' +
+          'draggable="false"><span>' + esc(v.rotulo) + '</span></button>';
+      }).join('') + '</div>';
+  }
+  function ligarGaleria(p) {
+    var principal = document.getElementById('galeria-principal');
+    if (!principal) return;
+    ligarZoom(principal);
+    document.querySelectorAll('[data-vista]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('[data-vista]').forEach(function (x) {
+          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+        });
+        principal.innerHTML = htmlFoto(p, { foto: b.dataset.vista,
+          prioritaria: true, classe: b.dataset.detalhe ? 'detalhe' : '' });
+        ligarZoom(principal);
+      });
+    });
+  }
+  var lightboxAnterior = null;
+  function abrirLightbox(foto, nome, origem) {
+    fecharLightbox();
+    lightboxAnterior = origem || document.activeElement;
+    var caixa = document.createElement('div');
+    caixa.className = 'lightbox'; caixa.id = 'lightbox-foto';
+    caixa.setAttribute('role', 'dialog');
+    caixa.setAttribute('aria-modal', 'true');
+    caixa.setAttribute('aria-label', 'Foto ampliada de ' + (nome || 'produto'));
+    caixa.innerHTML = '<div class="lightbox-topo"><span>' + esc(nome || '') +
+      '</span><button type="button" class="lightbox-fechar" ' +
+      'aria-label="Fechar foto ampliada">&times;</button></div>' +
+      '<div class="lightbox-palco"><img src="' + esc(foto) + '" alt="' +
+      esc(nome || 'Produto PintsLar') + '" draggable="false"></div>' +
+      '<p class="lightbox-dica">Toque na foto para ampliar · arraste para ' +
+      'mover · toque de novo para voltar</p>';
+    document.body.appendChild(caixa);
+    document.body.style.overflow = 'hidden';
+    var img = caixa.querySelector('img');
+    var palco = caixa.querySelector('.lightbox-palco');
+    var estado = { ampliada: false, x: 0, y: 0, arrastando: false,
+      moveu: false, inicioX: 0, inicioY: 0, baseX: 0, baseY: 0 };
+    function aplicar() {
+      img.style.transform = estado.ampliada
+        ? 'translate(' + estado.x + 'px,' + estado.y + 'px) scale(2.2)'
+        : '';
+      img.classList.toggle('ampliada', estado.ampliada);
+    }
+    palco.addEventListener('pointerdown', function (ev) {
+      estado.arrastando = true; estado.moveu = false;
+      estado.inicioX = ev.clientX; estado.inicioY = ev.clientY;
+      estado.baseX = estado.x; estado.baseY = estado.y;
+      palco.setPointerCapture(ev.pointerId);
+    });
+    palco.addEventListener('pointermove', function (ev) {
+      if (!estado.arrastando || !estado.ampliada) return;
+      var dx = ev.clientX - estado.inicioX;
+      var dy = ev.clientY - estado.inicioY;
+      if (Math.abs(dx) + Math.abs(dy) > 6) estado.moveu = true;
+      estado.x = estado.baseX + dx; estado.y = estado.baseY + dy;
+      aplicar();
+    });
+    palco.addEventListener('pointerup', function (ev) {
+      estado.arrastando = false;
+      if (estado.moveu) return;
+      if (ev.target !== img) { fecharLightbox(); return; }
+      estado.ampliada = !estado.ampliada;
+      if (!estado.ampliada) { estado.x = 0; estado.y = 0; }
+      aplicar();
+    });
+    caixa.querySelector('.lightbox-fechar')
+      .addEventListener('click', fecharLightbox);
+    caixa.querySelector('.lightbox-fechar').focus();
+  }
+  function fecharLightbox() {
+    var caixa = document.getElementById('lightbox-foto');
+    if (!caixa) return;
+    caixa.remove();
+    document.body.style.overflow = '';
+    if (lightboxAnterior && lightboxAnterior.focus) lightboxAnterior.focus();
+    lightboxAnterior = null;
+  }
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') fecharLightbox();
+  });
+
   // ---------- Rotação de produtos em destaque (início da home) ----------
   var rotacao = { timer: null, indice: 0, total: 0, pausada: false };
   function pararRotacao() {
@@ -1024,10 +1238,7 @@ window.PintsLarCatalogoPublico = [
       return '<article class="rotacao-slide" role="group" ' +
         'aria-roledescription="slide" aria-label="' + (i + 1) + ' de ' +
         destaques.length + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
-        (p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nome) +
-          ' — ' + esc(p.categoria || 'PintsLar') + '" width="800" ' +
-          'height="600" loading="' + (i ? 'lazy' : 'eager') + '"' +
-          (i ? '' : ' fetchpriority="high"') + ' draggable="false">'
+        (p.foto ? htmlFoto(p, { prioritaria: !i })
           : '<div class="rotacao-sem-foto" aria-hidden="true"></div>') +
         '<div class="rotacao-corpo"><span class="cat">' +
         esc(p.categoria || 'Achado da casa') + '</span><h3>' + esc(p.nome) +
@@ -1214,7 +1425,7 @@ window.PintsLarCatalogoPublico = [
       '<details><summary>Quais formas de pagamento?</summary><p>Pix pelo preço ' +
       'cheio ou cartão de crédito em até 12x, na página segura da ' +
       'InfinitePay.</p></details></section>';
-    montarRotacao();
+    montarRotacao(); ligarZoom(app);
     desenharGrade();
     var publicadosSeo = C.filtrarProdutos(db.produtos, '', '');
     definirSeo(filtro.categoria
@@ -1314,9 +1525,7 @@ window.PintsLarCatalogoPublico = [
       '</p><div class="masonry">' +
       produtos.map(function (p) {
       return '<article class="pin-card">' +
-        (p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nome) +
-          ' — ' + esc(p.categoria || 'PintsLar') + '" width="800" ' +
-          'height="1000" loading="lazy" decoding="async">'
+        (p.foto ? htmlFoto(p)
           : '<div class="sem-foto" role="img" aria-label="Foto oficial em breve">Foto oficial em breve</div>') +
         '<div class="corpo"><span class="cat">' + esc(p.categoria || '') + '</span>' +
         '<h3>' + esc(p.nome) + '</h3>' + htmlPreco(p) +
@@ -1329,7 +1538,7 @@ window.PintsLarCatalogoPublico = [
     grade.querySelectorAll('[data-add]').forEach(function (b) {
       b.addEventListener('click', function () { adicionarAoCarrinho(b.dataset.add); });
     });
-    montarRevelacao();
+    montarRevelacao(); ligarZoom(grade);
   }
 
   // ---------- Página de produto ----------
@@ -1361,10 +1570,11 @@ window.PintsLarCatalogoPublico = [
       encodeURIComponent(p.categoria || '') + '">' +
       esc(p.categoria || 'Loja') + '</a> · <span aria-current="page">' +
       esc(p.nome) + '</span></p></nav>' +
-      '<div class="produto-topo"><div>' +
-      (p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nome) +
-        ' — ' + esc(p.categoria || 'PintsLar') + '" width="800" ' +
-        'height="1000" fetchpriority="high" decoding="async">'
+      '<div class="produto-topo"><div class="galeria-produto">' +
+      (p.foto ? '<div class="galeria-principal" id="galeria-principal">' +
+                htmlFoto(p, { prioritaria: true }) + '</div>' +
+                '<p class="galeria-dica">Toque na foto para ampliar</p>' +
+                htmlMiniaturas(p)
               : '<div class="vazio sem-foto-grande">Foto oficial em breve. ' +
                 'Não usamos foto de terceiros sem autorização.</div>') +
       '</div><div><span class="cat">' + esc(p.categoria || '') + '</span>' +
@@ -1394,10 +1604,13 @@ window.PintsLarCatalogoPublico = [
       '</div></div>' +
       (relacionados.length ? '<section><h2>Quem viu, viu também</h2>' +
         '<div class="masonry">' + relacionados.map(function (r) {
-          return '<article class="pin-card"><div class="corpo"><h3>' +
+          return '<article class="pin-card">' +
+            (r.foto ? htmlFoto(r) : '') +
+            '<div class="corpo"><h3>' +
             esc(r.nome) + '</h3>' + htmlPreco(r) +
             '<a class="btn secundario" href="#/produto/' + esc(r.id) +
             '">Ver produto</a></div></article>'; }).join('') + '</div></section>' : '');
+    ligarGaleria(p); ligarZoom(app);
     app.querySelector('[data-add]').addEventListener('click', function () {
       adicionarAoCarrinho(p.id, document.getElementById('qtd-produto').value);
     });
