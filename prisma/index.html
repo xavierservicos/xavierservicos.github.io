@@ -155,6 +155,8 @@ h1,h2,h3{text-wrap:balance}
 #intro .slogan{color:var(--cinza);font-size:clamp(.95rem,3.6vw,1.12rem);font-weight:600;letter-spacing:.02em}
 #intro .slogan span{display:inline-block;opacity:0}
 #intro.pronto .pa,#intro.pronto .nome span,#intro.pronto .slogan span{opacity:1}
+#intro{animation:intro-failsafe .5s 3.6s ease forwards}
+@keyframes intro-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 .hero-grid{grid-template-columns:minmax(0,780px)}
 .foto-baixo{max-width:880px;margin:42px auto 0;border-radius:26px;overflow:hidden;border:1px solid var(--linha);background:#14172a;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left}
 .foto-baixo img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;transform:scale(1.06);will-change:transform}
@@ -349,7 +351,7 @@ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){i.remove();ret
 try{if(sessionStorage.getItem('prisma_intro_logo')){i.remove();return}sessionStorage.setItem('prisma_intro_logo','1')}catch(e){}
 var saiu=false,tl=null;
 function sair(){if(saiu)return;saiu=true;if(tl)tl.kill();i.classList.add('sai');setTimeout(function(){i.remove()},520)}
-i.addEventListener('click',sair);
+i.addEventListener('click',sair);i.addEventListener('touchstart',sair,{passive:true});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')sair()});
 function animar(){
  if(!window.gsap){i.classList.add('pronto');setTimeout(sair,1400);return}
@@ -358,7 +360,7 @@ function animar(){
  gsap.set(i.querySelector('svg'),{svgOrigin:'128 128',rotation:-26});
  gsap.set(i.querySelector('.furo'),{attr:{r:0}});
  gsap.set([nome,slogan],{y:18,opacity:0,filter:'blur(6px)'});
- tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:function(){setTimeout(sair,520)}});
+ tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:function(){setTimeout(sair,520)}})
    .to(pas[0],{rotation:0,scale:1,opacity:1,duration:.95,ease:'back.out(1.35)'},0.05)
    .to(pas[1],{rotation:120,scale:1,opacity:1,duration:.95,ease:'back.out(1.35)'},0.19)
    .to(pas[2],{rotation:240,scale:1,opacity:1,duration:.95,ease:'back.out(1.35)'},0.33)
@@ -368,5 +370,5 @@ function animar(){
    .to(slogan,{y:0,opacity:1,filter:'blur(0px)',duration:.55,stagger:.045},0.55);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',animar);else animar();
-setTimeout(sair,4200)})();</script>
+setTimeout(sair,3400)})();</script>
 </body></html>
