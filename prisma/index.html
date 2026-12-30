@@ -184,6 +184,15 @@ h1,h2,h3{text-wrap:balance}
 .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.4)}
 .marquee:hover .marquee-trilho{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.sis-giro,.pa-rotulo,#sis-progresso,.foto-baixo img{transform:none}.reveal{filter:none}}
+
+/* Hero 30/12/2026: sem selo local; catavento girando ao fundo na faixa
+   acima do titulo, cortado na borda direita, sem sombra/glow. */
+.hero{position:relative;overflow:hidden}
+.hero-faixa{position:relative;height:150px;overflow:hidden;margin:-34px -20px 6px;pointer-events:none}
+.hero-catavento{position:absolute;top:-88px;right:-72px;width:300px;height:300px;animation:hero-gira 28s linear infinite}
+@keyframes hero-gira{to{transform:rotate(360deg)}}
+@media(max-width:640px){.hero-faixa{height:132px;margin-top:-40px}.hero-catavento{width:262px;height:262px;top:-78px;right:-66px}}
+@media(prefers-reduced-motion:reduce){.hero-catavento{animation:none}}
 </style></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a><div id="intro" role="presentation" aria-label="Abertura Prisma — toque para entrar"><div class="logo-palco"><svg viewBox="0 0 256 256" aria-hidden="true"><defs><mask id="furo-intro" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><circle class="furo" cx="128" cy="128" r="17" fill="#000"/></mask></defs><g mask="url(#furo-intro)"><g class="pa pa1"><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#00C2D1"/></g><g class="pa pa2"><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#E63A8A"/></g><g class="pa pa3"><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#FFB020"/></g></g></svg></div><div class="nome" aria-label="PRISMA"><span>P</span><span>R</span><span>I</span><span>S</span><span>M</span><span>A</span></div><div class="slogan"><span>Sua</span> <span>marca,</span> <span>vista</span> <span>de</span> <span>todos</span> <span>os</span> <span>ângulos</span></div></div>
 <div class="marquee" aria-hidden="true"><div class="marquee-trilho"><span>Logo e identidade ✦ Artes que vendem ✦ Gestão de mídias sociais ✦ Sites para empresas ✦ Catálogos para lojas ✦ Esmeraldas e região ✦ </span><span>Logo e identidade ✦ Artes que vendem ✦ Gestão de mídias sociais ✦ Sites para empresas ✦ Catálogos para lojas ✦ Esmeraldas e região ✦ </span></div></div><header><div class="wrap nav"><button type="button" class="menu-btn" id="menu-abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">☰</button>
 <a data-track="logo-topo" href="./" aria-label="Prisma Estúdio Visual"><img src="logo-prisma.svg" alt="Prisma Estúdio Visual"></a>
@@ -210,8 +219,8 @@ h1,h2,h3{text-wrap:balance}
 
 <main>
 <main id="conteudo"><section class="hero"><div class="wrap hero-grid"><div>
-<span class="local"><span class="dot"></span> ESMERALDAS • MG E REGIÃO</span>
-<p class="eyebrow" style="margin-top:26px">Estúdio visual · Logo, artes, social media, sites e catálogos</p>
+<div class="hero-faixa" aria-hidden="true"><svg class="hero-catavento" viewBox="0 0 256 256"><defs><mask id="furo-hero" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><circle cx="128" cy="128" r="17" fill="#000"/></mask></defs><g mask="url(#furo-hero)"><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#00C2D1"/><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#E63A8A" transform="rotate(120 128 128)"/><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#FFB020" transform="rotate(240 128 128)"/></g></svg></div>
+<p class="eyebrow">Estúdio visual · Logo, artes, social media, sites e catálogos</p>
 <h1>A marca certa. Na ordem certa. <em>Até o cliente chamar.</em></h1>
 <p>Somos a Prisma, estúdio visual de Esmeraldas. <b>Seu objetivo vem primeiro:</b> descobrimos o que a sua empresa precisa, colocamos na ordem certa e criamos — com a sua aprovação em cada entrega.</p>
 <div class="acoes">
