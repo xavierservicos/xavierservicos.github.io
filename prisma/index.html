@@ -193,6 +193,21 @@ h1,h2,h3{text-wrap:balance}
 @keyframes hero-gira{to{transform:rotate(360deg)}}
 @media(max-width:640px){.hero-faixa{height:132px;margin-top:-40px}.hero-catavento{width:262px;height:262px;top:-78px;right:-66px}}
 @media(prefers-reduced-motion:reduce){.hero-catavento{animation:none}}
+
+/* Cidades 30/12/2026: constelacao — Esmeraldas no centro, cidades em
+   orbita ligadas por fios do espectro, pulso e flutuacao em cascata. */
+.constelacao{position:relative;height:440px;border:1px solid var(--linha);border-radius:28px;background:radial-gradient(circle at 50% 50%,rgba(108,76,241,.14),transparent 55%),#11142a;overflow:hidden}
+.constelacao::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(247,245,239,.35) 1px,transparent 1.4px);background-size:46px 46px;opacity:.35}
+.constelacao svg{position:absolute;inset:0;width:100%;height:100%}
+.constelacao line{stroke-width:.35;stroke-dasharray:1.6 1.4;opacity:.55;animation:fio 3.4s linear infinite}
+@keyframes fio{to{stroke-dashoffset:-6}}
+.cidade{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;background:rgba(20,23,42,.92);border:1.5px solid var(--cor);color:var(--papel);border-radius:999px;padding:9px 15px;font-weight:700;font-size:.95rem;white-space:nowrap;animation:cidade-entra .8s var(--d,0s) cubic-bezier(.16,.84,.3,1) both,flutua 5s ease-in-out infinite;transition:transform .2s ease}
+.cidade::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cor);animation:pulsa 2.4s infinite}
+.cidade:hover{transform:translate(-50%,-50%) scale(1.08)}
+.cidade.centro{background:var(--papel);color:var(--tinta);font-size:1.12rem;padding:13px 22px;border-color:var(--papel);z-index:2}
+@keyframes cidade-entra{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@media(max-width:640px){.constelacao{height:400px}.cidade{font-size:.78rem;padding:7px 11px;gap:6px}.cidade.centro{font-size:.95rem;padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){.cidade,.constelacao line{animation:none}}
 </style></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a><div id="intro" role="presentation" aria-label="Abertura Prisma — toque para entrar"><div class="logo-palco"><svg viewBox="0 0 256 256" aria-hidden="true"><defs><mask id="furo-intro" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><circle class="furo" cx="128" cy="128" r="17" fill="#000"/></mask></defs><g mask="url(#furo-intro)"><g class="pa pa1"><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#00C2D1"/></g><g class="pa pa2"><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#E63A8A"/></g><g class="pa pa3"><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#FFB020"/></g></g></svg></div><div class="nome" aria-label="PRISMA"><span>P</span><span>R</span><span>I</span><span>S</span><span>M</span><span>A</span></div><div class="slogan"><span>Sua</span> <span>marca,</span> <span>vista</span> <span>de</span> <span>todos</span> <span>os</span> <span>ângulos</span></div></div>
 <div class="marquee" aria-hidden="true"><div class="marquee-trilho"><span>Logo e identidade ✦ Artes que vendem ✦ Gestão de mídias sociais ✦ Sites para empresas ✦ Catálogos para lojas ✦ Esmeraldas e região ✦ </span><span>Logo e identidade ✦ Artes que vendem ✦ Gestão de mídias sociais ✦ Sites para empresas ✦ Catálogos para lojas ✦ Esmeraldas e região ✦ </span></div></div><header><div class="wrap nav"><button type="button" class="menu-btn" id="menu-abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">☰</button>
 <a data-track="logo-topo" href="./" aria-label="Prisma Estúdio Visual"><img src="logo-prisma.svg" alt="Prisma Estúdio Visual"></a>
@@ -272,7 +287,7 @@ h1,h2,h3{text-wrap:balance}
 <p class="eyebrow">Perto do negócio</p>
 <h2>Seu negócio tem uma lógica própria. <em>Sua marca também precisa ter.</em></h2>
 <p class="sub">Loja de bairro, prestador de serviço, lanchonete ou empresa: cada um vende de um jeito. A Prisma cria pra realidade de Esmeraldas e região, não pra modelo pronto de internet.</p>
-<div class="chips"><span class="chip">Esmeraldas</span><span class="chip">Contagem</span><span class="chip">Betim</span><span class="chip">Ribeirão das Neves</span><span class="chip">Belo Horizonte</span><span class="chip">Nova Lima</span><span class="chip">Juatuba</span><span class="chip">Mateus Leme</span><span class="chip">Florestal</span><span class="chip">Sete Lagoas</span></div>
+<div class="constelacao" role="list" aria-label="Cidades atendidas"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="50" x2="50" y2="9" stroke="#00C2D1"/><line x1="50" y1="50" x2="17" y2="25" stroke="#FFB020"/><line x1="50" y1="50" x2="83" y2="25" stroke="#E63A8A"/><line x1="50" y1="50" x2="14" y2="52" stroke="#6C4CF1"/><line x1="50" y1="50" x2="86" y2="52" stroke="#00C2D1"/><line x1="50" y1="50" x2="17" y2="79" stroke="#E63A8A"/><line x1="50" y1="50" x2="83" y2="79" stroke="#FFB020"/><line x1="50" y1="50" x2="36" y2="91" stroke="#00C2D1"/><line x1="50" y1="50" x2="64" y2="91" stroke="#6C4CF1"/></svg><span class="cidade" style="left:50%;top:9%;--cor:#00C2D1;--d:0.00s">Sete Lagoas</span><span class="cidade" style="left:17%;top:25%;--cor:#FFB020;--d:0.09s">Betim</span><span class="cidade" style="left:83%;top:25%;--cor:#E63A8A;--d:0.18s">Contagem</span><span class="cidade" style="left:14%;top:52%;--cor:#6C4CF1;--d:0.27s">Juatuba</span><span class="cidade" style="left:86%;top:52%;--cor:#00C2D1;--d:0.36s">Ribeirão das Neves</span><span class="cidade" style="left:17%;top:79%;--cor:#E63A8A;--d:0.45s">Florestal</span><span class="cidade" style="left:83%;top:79%;--cor:#FFB020;--d:0.54s">Belo Horizonte</span><span class="cidade" style="left:36%;top:91%;--cor:#00C2D1;--d:0.63s">Mateus Leme</span><span class="cidade" style="left:64%;top:91%;--cor:#6C4CF1;--d:0.72s">Nova Lima</span><span class="cidade centro" style="left:50%;top:50%;--cor:#10121F">Esmeraldas</span></div>
 </div></section>
 
 <section><div class="wrap">
