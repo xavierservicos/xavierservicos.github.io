@@ -24,9 +24,9 @@ a{color:inherit}:focus-visible{outline:3px solid var(--ciano);outline-offset:3px
 .spectrum{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ciano),var(--violeta),var(--magenta),var(--ambar))}
 header{position:sticky;top:0;background:rgba(16,18,31,.94);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid var(--linha)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
-.nav img{height:52px}.nav nav{display:flex;gap:22px}.nav nav a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.menu-btn{display:none;background:none;border:2px solid #3a3d5c;color:var(--papel);border-radius:12px;min-width:48px;min-height:48px;font-size:1.2rem}
-@media(max-width:820px){.nav nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--tinta);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--linha)}.nav nav.aberto{display:flex}.menu-btn{display:block}.nav .btn{display:none}}
+.nav img{height:52px}.nav nav{display:none}
+.menu-btn{display:block;background:none;border:2px solid #3a3d5c;color:var(--papel);border-radius:12px;min-width:48px;min-height:48px;font-size:1.2rem}
+@media(max-width:820px){.nav .btn{display:none}}
 .hero{padding:72px 0 60px}
 .hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:14ch;margin:18px 0}
 .hero h1 em{font-style:normal;color:var(--ambar)}
@@ -104,11 +104,37 @@ footer{border-top:1px solid var(--linha);padding:36px 0 90px;color:var(--cinza)}
 .sis-painel h3{font-size:1.7rem;margin:8px 0 12px}
 .sis-painel p{color:var(--cinza)}
 .sis-entrega{margin-top:16px;border-left:4px solid var(--ambar);padding-left:14px;color:var(--papel)!important;font-weight:600}
+
+.marquee{overflow:hidden;background:linear-gradient(90deg,var(--ciano),var(--violeta),var(--magenta),var(--ambar));color:#10121F;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;padding:9px 0}
+.marquee-trilho{display:flex;width:max-content;animation:passa 26s linear infinite}
+.marquee-trilho span{white-space:nowrap;padding-right:8px}
+@keyframes passa{to{transform:translateX(-50%)}}
+.gaveta{position:fixed;top:0;left:0;bottom:0;width:min(82vw,330px);background:#14172a;border-right:1px solid var(--linha);z-index:60;padding:22px;transform:translateX(-105%);transition:transform .35s ease;display:flex;flex-direction:column}
+.gaveta.aberta{transform:none;box-shadow:30px 0 60px rgba(0,0,0,.5)}
+.gaveta nav{display:flex;flex-direction:column;gap:6px}
+.gaveta nav a{text-decoration:none;font-weight:700;font-size:1.15rem;padding:14px 10px;border-radius:12px;min-height:52px;display:flex;align-items:center}
+.gaveta nav a:hover,.gaveta nav a:focus-visible{background:#1d2138}
+.gaveta-fechar{align-self:flex-end;background:none;border:2px solid #3a3d5c;color:var(--papel);border-radius:12px;min-width:48px;min-height:48px;font-size:1.05rem;cursor:pointer}
+.gaveta-slogan{margin-top:auto;color:var(--cinza);font-weight:600}
+.veu{position:fixed;inset:0;background:rgba(5,6,12,.62);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.veu.aberto{opacity:1;pointer-events:auto}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero-foto{border-radius:26px;overflow:hidden;border:1px solid var(--linha);background:#14172a}
+.hero-foto img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.hero-foto figcaption{padding:14px 18px;font-weight:700}
+.sis-palco{position:relative;display:flex;justify-content:center}
+.pa-rotulo{position:absolute;z-index:2;background:rgba(16,18,31,.88);border:1.5px solid var(--ciano);color:var(--papel);font-weight:800;font-size:.8rem;padding:7px 13px;border-radius:999px;white-space:nowrap;transition:opacity .3s ease,transform .3s ease}
+.rot1{top:6%;right:-4%;border-color:var(--ciano)}
+.rot2{bottom:8%;right:-6%;border-color:var(--magenta)}
+.rot3{bottom:26%;left:-8%;border-color:var(--ambar)}
+@media(max-width:520px){.rot1{right:0}.rot2{right:0}.rot3{left:0}.pa-rotulo{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.marquee-trilho{animation:none}.gaveta,.veu{transition:none}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}.dot{animation:none}html{scroll-behavior:auto}}
 </style></head><body><div id="intro" role="presentation"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="pa pa1" d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#00C2D1"/><path class="pa pa2" d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#E63A8A"/><path class="pa pa3" d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#FFB020"/><circle class="eixo" cx="128" cy="128" r="17" fill="#10121F"/></svg><div class="nome">PRISMA</div><div class="slogan">Sua marca, vista de todos os ângulos</div></div>
-<header><div class="wrap nav">
+<div class="marquee" aria-hidden="true"><div class="marquee-trilho"><span>Logo e identidade ✦ Artes que vendem ✦ Gestão de mídias sociais ✦ Sites para empresas ✦ Catálogos para lojas ✦ Esmeraldas e região ✦ </span><span>Logo e identidade ✦ Artes que vendem ✦ Gestão de mídias sociais ✦ Sites para empresas ✦ Catálogos para lojas ✦ Esmeraldas e região ✦ </span></div></div><header><div class="wrap nav"><button class="menu-btn" id="menu-abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">☰</button>
 <a data-track="logo-topo" href="./" aria-label="Prisma Estúdio Visual"><img src="logo-prisma.svg" alt="Prisma Estúdio Visual"></a>
-<button class="menu-btn" aria-label="Abrir menu" onclick="document.querySelector('.nav nav').classList.toggle('aberto')">☰</button>
+
 <nav>
 <a data-track="menu-sistema" href="#sistema">O sistema</a>
 <a data-track="menu-servicos" href="#servicos">Serviços</a>
@@ -116,10 +142,21 @@ footer{border-top:1px solid var(--linha);padding:36px 0 90px;color:var(--cinza)}
 <a data-track="menu-duvidas" href="#duvidas">Dúvidas</a>
 </nav>
 <a class="btn btn-wa" data-track="cta-topo-whatsapp" href="https://wa.me/5531973628606?text=Ol%C3%A1%2C%20Prisma%21%20Quero%20um%20or%C3%A7amento.">WhatsApp</a>
-</div></header>
+</div></header><div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-label="Menu">
+<button class="gaveta-fechar" id="menu-fechar" aria-label="Fechar menu">✕</button>
+<img src="logo-prisma.svg" alt="Prisma Estúdio Visual" style="height:52px;margin:8px 0 22px">
+<nav>
+<a href="#sistema">O sistema</a>
+<a href="#servicos">Serviços</a>
+<a href="#regiao">Região</a>
+<a href="#duvidas">Dúvidas</a>
+</nav>
+<p class="gaveta-slogan">Sua marca, vista de todos os ângulos.</p>
+</aside>
 
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero-grid"><div>
 <span class="local"><span class="dot"></span> ESMERALDAS • MG E REGIÃO</span>
 <p class="eyebrow" style="margin-top:26px">Estúdio visual · Logo, artes, social media, sites e catálogos</p>
 <h1>A marca certa. Na ordem certa. <em>Até o cliente chamar.</em></h1>
@@ -127,7 +164,8 @@ footer{border-top:1px solid var(--linha);padding:36px 0 90px;color:var(--cinza)}
 <div class="acoes">
 <a class="btn btn-wa" data-track="cta-hero-whatsapp" href="https://wa.me/5531973628606?text=Ol%C3%A1%2C%20Prisma%21%20Quero%20um%20or%C3%A7amento%20para%20minha%20empresa.">Pedir orçamento no WhatsApp</a>
 <a class="btn btn-ghost" data-track="cta-hero-sistema" href="#sistema">Entenda o sistema</a>
-</div>
+</div></div>
+<figure class="hero-foto"><img src="foto-comercio.jpg" width="1280" height="720" alt="Dona de pequeno comércio de bairro entregando sacola para cliente no balcão" fetchpriority="high"><figcaption>Comércio de verdade, marca à altura.</figcaption></figure>
 </div></section>
 
 <div class="prova"><div class="wrap grid4">
@@ -142,7 +180,7 @@ footer{border-top:1px solid var(--linha);padding:36px 0 90px;color:var(--cinza)}
 <h2>Clareza para decidir. <em>Energia para criar.</em></h2>
 <p class="sub">Toque em cada etapa e veja como o ciclo gira: o plano orienta a criação, a criação devolve aprendizado ao plano.</p>
 <div class="sis">
-<div class="sis-lado"><svg id="sis-catavento" viewBox="0 0 256 256" aria-hidden="true"><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#00C2D1"/><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#E63A8A" transform="rotate(120 128 128)"/><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#FFB020" transform="rotate(240 128 128)"/><circle cx="128" cy="128" r="17" fill="#10121F"/></svg><div class="sis-botoes" role="tablist" aria-label="Etapas do sistema Prisma"><button class="sis-btn ativo" data-passo="0" data-track="sistema-passo-01" style="--cor:#00C2D1"><small>01</small><span>Diagnóstico</span></button><button class="sis-btn" data-passo="1" data-track="sistema-passo-02" style="--cor:#6C4CF1"><small>02</small><span>Plano</span></button><button class="sis-btn" data-passo="2" data-track="sistema-passo-03" style="--cor:#E63A8A"><small>03</small><span>Criação</span></button><button class="sis-btn" data-passo="3" data-track="sistema-passo-04" style="--cor:#FFB020"><small>04</small><span>Medir e evoluir</span></button></div>
+<div class="sis-lado"><div class="sis-palco"><span class="pa-rotulo rot1" id="rot1">Sem achismo</span><span class="pa-rotulo rot2" id="rot2">Olho de cliente</span><span class="pa-rotulo rot3" id="rot3">Prioridade clara</span><svg id="sis-catavento" viewBox="0 0 256 256" aria-hidden="true"><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#00C2D1"/><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#E63A8A" transform="rotate(120 128 128)"/><path d="M128 128 L128 26 Q180 58 202 116 Q164 128 128 128 Z" fill="#FFB020" transform="rotate(240 128 128)"/><circle cx="128" cy="128" r="17" fill="#10121F"/></svg></div><div class="sis-botoes" role="tablist" aria-label="Etapas do sistema Prisma"><button class="sis-btn ativo" data-passo="0" data-track="sistema-passo-01" style="--cor:#00C2D1"><small>01</small><span>Diagnóstico</span></button><button class="sis-btn" data-passo="1" data-track="sistema-passo-02" style="--cor:#6C4CF1"><small>02</small><span>Plano</span></button><button class="sis-btn" data-passo="2" data-track="sistema-passo-03" style="--cor:#E63A8A"><small>03</small><span>Criação</span></button><button class="sis-btn" data-passo="3" data-track="sistema-passo-04" style="--cor:#FFB020"><small>04</small><span>Medir e evoluir</span></button></div>
 <div class="sis-barra"><div id="sis-progresso"></div></div></div>
 <div class="sis-paineis"><div class="sis-painel ativo" data-painel="0"><p class="eyebrow" style="color:#00C2D1">01 / DIAGNÓSTICO</p><h3>Encontrar o que está travando.</h3><p>Olhamos sua marca, seu perfil e seu canal de venda com olho de cliente: onde a confiança quebra, onde a chamada não acontece.</p><p class="sis-entrega">Você recebe: lista clara do que está travando, sem achismo.</p></div><div class="sis-painel" data-painel="1"><p class="eyebrow" style="color:#6C4CF1">02 / PLANO</p><h3>Transformar em ordem de execução.</h3><p>Com o diagnóstico na mão, montamos a ordem certa: o que fazer primeiro, o que pode esperar e quanto custa cada etapa.</p><p class="sis-entrega">Você recebe: plano fechado, na ordem certa, sem gastar à toa.</p></div><div class="sis-painel" data-painel="2"><p class="eyebrow" style="color:#E63A8A">03 / CRIAÇÃO</p><h3>Colocar o plano em movimento.</h3><p>Logo, artes, site e catálogo produzidos pela Prisma e aprovados por você, item a item, antes de publicar.</p><p class="sis-entrega">Você recebe: entregas prontas pra usar, aprovadas por você.</p></div><div class="sis-painel" data-painel="3"><p class="eyebrow" style="color:#FFB020">04 / MEDIR E EVOLUIR</p><h3>Ver o que funcionou.</h3><p>Cliques, chamadas no WhatsApp e resposta do público mostram o próximo passo. O ciclo recomeça mais esperto.</p><p class="sis-entrega">Você recebe: leitura do resultado e o próximo movimento.</p></div>
 <button class="btn btn-ghost" id="sis-proximo" data-track="sistema-proximo">Próxima etapa →</button>
@@ -213,10 +251,24 @@ footer{border-top:1px solid var(--linha);padding:36px 0 90px;color:var(--cinza)}
 <p style="margin-top:10px">WhatsApp: <a href="https://wa.me/5531973628606?text=Ol%C3%A1%2C%20Prisma%21">(31) 97362-8606</a></p>
 </div></footer>
 <a class="flutua" data-track="cta-flutuante-whatsapp" href="https://wa.me/5531973628606?text=Ol%C3%A1%2C%20Prisma%21%20Quero%20um%20or%C3%A7amento.">WhatsApp</a>
-<script src="rastreio.js"></script><script>(function(){var atual=0,total=4,cat=document.getElementById('sis-catavento'),
+<script src="rastreio.js"></script><script>(function(){var g=document.getElementById('gaveta'),v=document.getElementById('veu'),
+ab=document.getElementById('menu-abrir'),fe=document.getElementById('menu-fechar');
+function abre(o){g.classList.toggle('aberta',o);v.classList.toggle('aberto',o);
+ab.setAttribute('aria-expanded',o?'true':'false');if(o)fe.focus();else ab.focus()}
+ab.addEventListener('click',function(){abre(true)});
+fe.addEventListener('click',function(){abre(false)});
+v.addEventListener('click',function(){abre(false)});
+g.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){abre(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')abre(false)})})();</script><script>(function(){var atual=0,total=4,cat=document.getElementById('sis-catavento'),
 prog=document.getElementById('sis-progresso'),btns=document.querySelectorAll('.sis-btn'),
 pns=document.querySelectorAll('.sis-painel');
+var beneficios=[['Sem achismo','Olho de cliente','Prioridade clara'],
+['Ordem certa','Custo fechado','Sem gastar à toa'],
+['Aprovação sua','Entrega pronta','Marca consistente'],
+['Clique medido','Chamada contada','Próximo passo claro']];
+var rots=[document.getElementById('rot1'),document.getElementById('rot2'),document.getElementById('rot3')];
 function mostra(i){atual=(i+total)%total;
+rots.forEach(function(r,j){if(r){r.style.opacity='0';setTimeout(function(){r.textContent=beneficios[atual][j];r.style.opacity='1'},180)}});
 btns.forEach(function(b,j){b.classList.toggle('ativo',j===atual)});
 pns.forEach(function(p,j){p.classList.toggle('ativo',j===atual)});
 if(cat)cat.style.transform='rotate('+(atual*120)+'deg)';
