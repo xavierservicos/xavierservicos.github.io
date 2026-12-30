@@ -7,16 +7,16 @@
 <meta name="description" content="Achados de casa prática e organização a partir de R$ 69,90. Cozinha, banheiro e decoração, no Pix ou cartão em até 12x. Veja os achados.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#C4532E">
-<link rel="canonical" href="https://pintslar.github.io/">
+<link rel="canonical" href="https://xavierservicos.github.io/pintslar/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PintsLar">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="PintsLar — casa prática e organização">
 <meta property="og:description" content="Achados de casa prática e organização a partir de R$ 69,90, no Pix ou cartão em até 12x.">
-<meta property="og:url" content="https://pintslar.github.io/">
+<meta property="og:url" content="https://xavierservicos.github.io/pintslar/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"OnlineStore","name":"PintsLar","url":"https://pintslar.github.io/","description":"Loja online de casa prática e organização: cozinha prática, organização, banheiro, limpeza prática e decoração e conforto.","currenciesAccepted":"BRL","paymentAccepted":"Pix, cartão de crédito","sameAs":["https://br.pinterest.com/pintslar/"]}
+{"@context":"https://schema.org","@type":"OnlineStore","name":"PintsLar","url":"https://xavierservicos.github.io/pintslar/","description":"Loja online de casa prática e organização: cozinha prática, organização, banheiro, limpeza prática e decoração e conforto.","currenciesAccepted":"BRL","paymentAccepted":"Pix, cartão de crédito","sameAs":["https://br.pinterest.com/pintslar/"]}
 </script>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KICA8cGF0aCBmaWxsPSIjQzQ1MzJFIiBkPSJNNjAgNkMzNCA2IDE0IDI2IDE0IDUxYzAgMzQgNDYgNjMgNDYgNjNzNDYtMjkgNDYtNjNDMTA2IDI2IDg2IDYgNjAgNnoiLz4KICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNNjAgMzAgMzQgNTNoOHYyN2gxNVY2M2g2djE3aDE1VjUzaDhMNjAgMzB6Ii8+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI1MiIgcj0iNC41IiBmaWxsPSIjQzQ1MzJFIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
 <style>
@@ -492,7 +492,7 @@ button:active,.btn:active{transform:scale(.97)}
       valorMin: 18.93, valorMax: 23.23, prazoMinDias: 3, prazoMaxDias: 14,
       estimativa: true,
       aviso: 'Estimativa com base em cotações reais recentes (JeT/PAC). ' +
-        'O frete final é confirmado no fechamento do pedido.' };
+        'O frete já está incluso no preço do produto: nada a mais é cobrado no checkout.' };
   }
   // Cupom: mecanismo pronto, nenhum cupom ativo sem decisão da loja.
   var CUPONS = {};
@@ -548,7 +548,7 @@ window.PintsLarCatalogoPublico = [
   "id": "pintslar-01",
   "nome": "Organizador de Geladeira 1,5L com Divisórias Removíveis, Tampa e Travas",
   "categoria": "Cozinha prática",
-  "preco": 119.9,
+  "preco": 130.9,
   "descricao": "Organizador de Geladeira 1,5L com Divisórias Removíveis, Tampa e Travas. Produto nacional selecionado pela PintsLar. Origem: Goiânia-GO. Prazo estimado de entrega: 3-6 dias.",
   "foto": "https://dropi.xpto.app/dropi/fornecedor/produto-17948684836afb8503d3f6d.jpg",
   "prazoDias": "3-6",
@@ -572,7 +572,7 @@ window.PintsLarCatalogoPublico = [
   "id": "pintslar-03",
   "nome": "Kit 3 Potes Porta Condimentos de Vidro 150ml",
   "categoria": "Cozinha prática",
-  "preco": 109.9,
+  "preco": 111.9,
   "descricao": "Kit 3 Potes Porta Condimentos de Vidro 150ml. Produto nacional selecionado pela PintsLar. Origem: Goiânia-GO. Prazo estimado de entrega: 3-6 dias.",
   "foto": "https://dropi.xpto.app/dropi/fornecedor/produto-17950439286afe3258359b1.jpg",
   "prazoDias": "3-6",
@@ -826,8 +826,11 @@ window.PintsLarCatalogoPublico = [
   // Garante os 4 validados mesmo em aparelho com cadastro antigo vazio,
   // sem apagar produto já cadastrado.
   (window.PintsLarCatalogoPublico || []).forEach(function (item) {
-    if (!(db.produtos || []).some(function (x) { return x.id === item.id; }))
-      db.produtos = (db.produtos || []).concat([item]);
+    var existente = (db.produtos || []).find(function (x) { return x.id === item.id; });
+    if (!existente) db.produtos = (db.produtos || []).concat([item]);
+    else { existente.preco = item.preco; existente.foto = item.foto;
+      existente.nome = item.nome; existente.descricao = item.descricao;
+      existente.status = item.status; }
   });
   db.produtos = (db.produtos || []).map(C.produtoPublico);
   // Salvar mescla com o que já está guardado: a loja só mexe em carrinho e
@@ -872,7 +875,7 @@ window.PintsLarCatalogoPublico = [
   function schemaProduto(p) {
     var dias = String(p.prazoDias || '').match(/\d+/g) || [];
     var oferta = { '@type': 'Offer',
-      url: 'https://pintslar.github.io/#/produto/' + p.id,
+      url: 'https://xavierservicos.github.io/pintslar/#/produto/' + p.id,
       priceCurrency: 'BRL', price: Number(p.preco).toFixed(2),
       availability: 'https://schema.org/InStock',
       hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy',
@@ -982,8 +985,8 @@ window.PintsLarCatalogoPublico = [
           C.formatarBRL(i.preco * i.quantidade) + '</strong></div>';
       }).join('') +
       '<p>Subtotal: <strong>' + C.formatarBRL(t.total) + '</strong><br>' +
-      '<span class="nota">Frete estimado e cupom no carrinho; ' +
-      'valor final confirmado no fechamento.</span></p>' +
+      '<span class="nota">Frete já incluso no preço; ' +
+      'cupom pode ser aplicado no carrinho.</span></p>' +
       '<a class="btn" href="#/checkout" data-fechar-mini>Finalizar compra</a> ' +
       '<a class="btn secundario" href="#/carrinho" data-fechar-mini>Ver carrinho</a>'
       : '<p>Seu carrinho está vazio.</p>') + '</div>';
@@ -1223,7 +1226,7 @@ window.PintsLarCatalogoPublico = [
         '@type': 'ItemList', name: 'Achados PintsLar',
         itemListElement: publicadosSeo.map(function (p, i) {
           return { '@type': 'ListItem', position: i + 1,
-            url: 'https://pintslar.github.io/#/produto/' + p.id,
+            url: 'https://xavierservicos.github.io/pintslar/#/produto/' + p.id,
             name: p.nome }; }) } : null);
     montarRevelacao();
     document.getElementById('ordenacao').addEventListener('change', function (ev) {
@@ -1348,9 +1351,9 @@ window.PintsLarCatalogoPublico = [
       { '@context': 'https://schema.org', '@graph': [schemaProduto(p),
         { '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Vitrine',
-            item: 'https://pintslar.github.io/' },
+            item: 'https://xavierservicos.github.io/pintslar/' },
           { '@type': 'ListItem', position: 2, name: p.categoria || 'Loja',
-            item: 'https://pintslar.github.io/#/?categoria=' +
+            item: 'https://xavierservicos.github.io/pintslar/#/?categoria=' +
               encodeURIComponent(p.categoria || '') },
           { '@type': 'ListItem', position: 3, name: p.nome } ] } ] });
     app.innerHTML = '<nav aria-label="Você está aqui"><p>' +
@@ -1416,17 +1419,17 @@ window.PintsLarCatalogoPublico = [
   function htmlResultadoFrete(f) {
     if (!f) return '';
     if (!f.ok) return '<p class="aviso">' + esc(f.erro) + '</p>';
-    return '<p class="aviso"><strong>Frete estimado para ' + esc(f.cep) +
-      ':</strong> ' + C.formatarBRL(f.valorMin) + ' a ' +
-      C.formatarBRL(f.valorMax) + ' · prazo estimado de ' + f.prazoMinDias +
-      ' a ' + f.prazoMaxDias + ' dias.<br>' + esc(f.aviso) + '</p>';
+    return '<p class="aviso"><strong>Frete incluso para ' + esc(f.cep) +
+      ':</strong> já está no preço do produto, sem cobrança extra. ' +
+      'Prazo estimado de ' + f.prazoMinDias + ' a ' + f.prazoMaxDias +
+      ' dias.<br>' + esc(f.aviso) + '</p>';
   }
 
   // ---------- Carrinho e checkout ----------
   var ultimoRemovido = null;
   function telaCarrinho() {
     definirSeo('Carrinho | PintsLar',
-      'Seu carrinho na PintsLar: confira itens, frete estimado e total ' +
+      'Seu carrinho na PintsLar: confira itens e total com frete incluso ' +
       'antes de finalizar.', null);
     var t = C.totalCarrinho(db.carrinho);
     if (!db.carrinho.length) {
@@ -1459,7 +1462,7 @@ window.PintsLarCatalogoPublico = [
           C.formatarBRL(i.preco * i.quantidade) + '</td>' +
           '<td><button class="secundario" data-remover="' + idx + '">Remover</button></td></tr>';
       }).join('') + '</table>' +
-      '<form id="form-frete-carrinho" class="form-frete"><label>Frete estimado ' +
+      '<form id="form-frete-carrinho" class="form-frete"><label>Prazo de entrega ' +
       'por CEP <input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="Ex.: 00000-000" value="' +
       esc(compra.cep) + '"></label><button class="secundario" type="submit">' +
       'Calcular</button></form><div id="resultado-frete" aria-live="polite">' +
@@ -1471,11 +1474,9 @@ window.PintsLarCatalogoPublico = [
       '<section class="resumo" aria-label="Resumo do pedido"><h2>Resumo</h2>' +
       '<p>Subtotal: <strong>' + C.formatarBRL(t.total) + '</strong></p>' +
       (desconto ? '<p>Desconto do cupom: − ' + C.formatarBRL(desconto) + '</p>' : '') +
-      '<p>Frete: ' + (compra.frete && compra.frete.ok
-        ? 'estimado de ' + C.formatarBRL(compra.frete.valorMin) + ' a ' +
-          C.formatarBRL(compra.frete.valorMax) + ' (confirmado no fechamento)'
-        : 'calcule pelo CEP acima; valor final confirmado no fechamento') + '</p>' +
-      '<p><strong>Total sem frete: ' + C.formatarBRL(t.total - desconto) +
+      '<p>Frete: <strong>já incluso no preço</strong> — nada a mais ' +
+      'no checkout.</p>' +
+      '<p><strong>Total (frete incluso): ' + C.formatarBRL(t.total - desconto) +
       '</strong></p></section>' +
       '<a class="btn" href="#/checkout">Finalizar compra</a> ' +
       '<a class="btn secundario" href="#/">Continuar comprando</a>';
@@ -1541,11 +1542,9 @@ window.PintsLarCatalogoPublico = [
           C.formatarBRL(i.preco * i.quantidade) + '</strong></p>';
       }).join('') +
       (desconto ? '<p>Desconto do cupom: − ' + C.formatarBRL(desconto) + '</p>' : '') +
-      '<p>Frete: ' + (compra.frete && compra.frete.ok
-        ? 'estimado de ' + C.formatarBRL(compra.frete.valorMin) + ' a ' +
-          C.formatarBRL(compra.frete.valorMax) + ', confirmado no fechamento'
-        : 'confirmado no fechamento do pedido') + '</p>' +
-      '<p class="total-checkout">Total dos produtos: <strong>' +
+      '<p>Frete: <strong>já incluso no preço</strong> — nada a mais ' +
+      'no checkout.</p>' +
+      '<p class="total-checkout">Total (frete incluso): <strong>' +
       C.formatarBRL(total) + '</strong></p></section>' +
       '<form id="form-checkout"><label>Nome completo ' +
       '<input name="nome" required autocomplete="name"></label>' +
@@ -1709,8 +1708,8 @@ window.PintsLarCatalogoPublico = [
       'receba em casa.</li></ol>'],
     'prazos': ['Prazos e entregas',
       '<p>O prazo real de cada produto fica na página dele, antes da ' +
-      'compra. O frete é calculado para o seu endereço no ' +
-      'checkout.</p><p>Depois do envio, você acompanha a entrega pelo ' +
+      'compra. O frete já está incluso no preço do produto, sem ' +
+      'cobrança extra no checkout.</p><p>Depois do envio, você acompanha a entrega pelo ' +
       'código de rastreio.</p>'],
     'pagamento': ['Formas de pagamento',
       '<p>A PintsLar aceita <strong>Pix e cartão de crédito em até ' +
@@ -1727,8 +1726,8 @@ window.PintsLarCatalogoPublico = [
       'cartão por mensagem.</p>'],
     'envio': ['Envio e entregas',
       '<p>O prazo estimado de cada produto fica na página dele e o frete ' +
-      'estimado pode ser calculado pelo CEP. O valor final do frete é ' +
-      'confirmado no fechamento do pedido, com rastreio após o envio.</p>'],
+      'já está incluso no preço, sem cobrança extra no checkout. ' +
+      'Você acompanha a entrega pelo rastreio após o envio.</p>'],
     'contato': ['Fale conosco',
       '<p>Para dúvidas sobre produto, pedido, troca ou devolução, fale ' +
       'com a PintsLar pelo nosso Pinterest: ' +
