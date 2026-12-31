@@ -378,14 +378,14 @@ function animar(){
  gsap.set(pas[1],{svgOrigin:'128 128',rotation:78,scale:.55,opacity:0});
  gsap.set(pas[2],{svgOrigin:'128 128',rotation:198,scale:.55,opacity:0});
  gsap.set(i.querySelector('svg'),{svgOrigin:'128 128',rotation:-10});
- gsap.set([nome,slogan],{y:14,opacity:0});
+ gsap.set([nome,slogan],{y:14,scale:.92,opacity:0,transformOrigin:'50% 50%'});
  tl=gsap.timeline({defaults:{ease:'power3.out'},onComplete:function(){setTimeout(sair,560)}})
    .to(pas[0],{rotation:0,scale:1,opacity:1,duration:.9},0.05)
    .to(pas[1],{rotation:120,scale:1,opacity:1,duration:.9},0.19)
    .to(pas[2],{rotation:240,scale:1,opacity:1,duration:.9},0.33)
    .to(i.querySelector('svg'),{rotation:0,duration:1.2},0.05)
-   .to(nome,{y:0,opacity:1,duration:.6,stagger:.05},0.30)
-   .to(slogan,{y:0,opacity:1,duration:.55,stagger:.04},0.55);
+   .to(nome,{y:0,scale:1,opacity:1,duration:.9,stagger:.04},0.05)
+   .to(slogan,{y:0,scale:1,opacity:1,duration:.9,stagger:.03},0.19);
 }
 animar();
 setTimeout(sair,3400)})();</script>
