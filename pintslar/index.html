@@ -471,8 +471,8 @@ button:active,.btn:active{transform:scale(.97)}
     direitos reservados.</p>
     <p class="rodape-fiscal">Razão social, CNPJ e endereço serão exibidos
     aqui na abertura oficial da loja.</p>
-    <p>Contamos acessos e cliques de forma anônima, sem dados pessoais,
-    para melhorar a loja (LGPD).</p>
+    <p>Contamos acessos e cliques de forma anônima e agregada, sem dados
+    pessoais, para melhorar a loja (LGPD).</p>
   </div>
 </footer>
 <a class="btn flutuante" href="#/carrinho" id="btn-flutuante">Ver carrinho</a>
@@ -1386,10 +1386,12 @@ window.PintsLarCatalogoPublico = [
 </script>
 <script>
 // Rastreamento anônimo de uso da PintsLar (LGPD: sem dado pessoal).
-// Conta acessos, cliques, buscas e o caminho até o checkout usando só um
-// id anônimo guardado neste aparelho. Nada sai daqui: os eventos ficam no
-// localStorage e a função enviarEvento é o único ponto de saída — quando
-// houver servidor, basta apontar ENDPOINT_EVENTOS para ele.
+// O detalhe (buscas, jornada e mapa de calor) fica só no localStorage do
+// aparelho do visitante. Para enxergar a loja inteira de outro aparelho,
+// alguns totais agregados também batem num contador online gratuito
+// (Abacus): visita, origem Pinterest, produto, checkout, WhatsApp, carrinho
+// e pagamento. Nenhum nome, e-mail, telefone, busca ou id de visitante é
+// enviado ao contador — só o nome do contador que deve somar +1.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.PintsLarRastreio = factory();
@@ -1399,7 +1401,17 @@ window.PintsLarCatalogoPublico = [
   var CHAVE_VISITANTE = 'pintslar_visitante_v1';
   var CHAVE_SESSAO = 'pintslar_sessao_v1';
   var MAX_EVENTOS = 5000;
-  var ENDPOINT_EVENTOS = null; // futuro servidor de métricas (ainda não existe)
+  var CHAVE_VISITA_ONLINE = 'pintslar_visita_online_v1';
+  // Coletor online gratuito. Os contadores são agregados e "não listados":
+  // quem conhece namespace+chave consegue ler/somar, por isso os números
+  // são conta-cliques operacional, nunca dado financeiro.
+  var COLETOR_ONLINE = {
+    servico: 'Abacus',
+    base: 'https://abacus.jasoncameron.dev',
+    namespace: 'pintslar-xavierservicos-7f3a9c2e',
+    inicio: '30/12/2026'
+  };
+  var visitaOnlineContada = false;
 
   function novoId(prefixo) {
     return prefixo + '-' + Date.now().toString(36) + '-' +
@@ -1422,6 +1434,123 @@ window.PintsLarCatalogoPublico = [
   function limitar(eventos) {
     return eventos.length > MAX_EVENTOS
       ? eventos.slice(eventos.length - MAX_EVENTOS) : eventos;
+  }
+
+  // ---------- Conta-cliques online (funções puras, testáveis) ----------
+  function dataSaoPaulo(agora) {
+    agora = agora || new Date();
+    try {
+      var partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Sao_Paulo', year: 'numeric',
+        month: '2-digit', day: '2-digit'
+      }).formatToParts(agora);
+      var mapa = {};
+      partes.forEach(function (p) { mapa[p.type] = p.value; });
+      if (mapa.year && mapa.month && mapa.day)
+        return mapa.year + '-' + mapa.month + '-' + mapa.day;
+    } catch (e) {}
+    return agora.toISOString().slice(0, 10);
+  }
+  function origemDaVisita(referencia, busca) {
+    var textoBusca = String(busca || '').toLowerCase();
+    if (/(^|[?&])(utm_source|origem|ref)=pinterest(&|$)/.test(textoBusca))
+      return 'pinterest';
+    try {
+      var host = new URL(String(referencia || '')).hostname.toLowerCase();
+      if (host === 'pin.it' || host === 'pinterest.com' ||
+          /\.pinterest\.[a-z.]+$/.test(host) ||
+          /^pinterest\.[a-z.]+$/.test(host)) return 'pinterest';
+    } catch (e) {}
+    return '';
+  }
+  function ehLojaPublica(local) {
+    if (!local) return false;
+    var host = String(local.hostname || '').toLowerCase();
+    var caminho = String(local.pathname || '/');
+    return (host === 'xavierservicos.github.io' &&
+            (caminho === '/pintslar' || caminho.indexOf('/pintslar/') === 0)) ||
+           host === 'pintslar.github.io';
+  }
+  function chaveProdutoOnline(produtoId) {
+    var id = String(produtoId || '').toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
+    return id ? ('produto-' + id + '-aberturas').slice(0, 64) : '';
+  }
+  function contadoresDoEvento(evento, opcoes) {
+    if (!evento) return [];
+    opcoes = opcoes || {};
+    var data = opcoes.data || dataSaoPaulo();
+    var dados = evento.dados || {};
+    var chaves = [];
+    function somar(chave) {
+      if (chave && chaves.indexOf(chave) === -1) chaves.push(chave);
+    }
+    if (evento.tipo === 'visita') {
+      somar('visitas-total');
+      somar('visitas-' + data);
+      if (opcoes.origem === 'pinterest') {
+        somar('origem-pinterest-total');
+        somar('origem-pinterest-' + data);
+      }
+    } else if (evento.tipo === 'clique') {
+      var destino = String(dados.destino || '');
+      var alvo = String(evento.alvo || '');
+      var produtoId = dados.produtoId || '';
+      var achouProduto = destino.match(/#\/produto\/([^/?#]+)/);
+      if (!produtoId && achouProduto)
+        produtoId = decodeURIComponent(achouProduto[1]);
+      if (produtoId) somar('cliques-produto-total');
+      if (destino.indexOf('#/checkout') === 0 ||
+          /finalizar compra/i.test(alvo))
+        somar('cliques-checkout-total');
+      if (/wa\.me|api\.whatsapp\.com|whatsapp\.com\/send/i.test(destino) ||
+          /whatsapp/i.test(alvo))
+        somar('cliques-whatsapp-total');
+    } else if (evento.tipo === 'produto_visto') {
+      somar(chaveProdutoOnline(dados.produtoId));
+    } else if (evento.tipo === 'carrinho_adicionado') {
+      somar('carrinho-adicoes-total');
+    } else if (evento.tipo === 'checkout_inicio') {
+      somar('checkout-entradas-total');
+    } else if (evento.tipo === 'pagamento_iniciado') {
+      somar('pagamento-iniciado-total');
+    }
+    return chaves;
+  }
+  function urlContadorOnline(acao, chave) {
+    return COLETOR_ONLINE.base + '/' + acao + '/' +
+      encodeURIComponent(COLETOR_ONLINE.namespace) + '/' +
+      encodeURIComponent(chave);
+  }
+  function lerContadorOnline(chave, buscar) {
+    buscar = buscar || (typeof fetch !== 'undefined' ? fetch : null);
+    if (!buscar) return Promise.reject(new Error('fetch indisponível'));
+    return buscar(urlContadorOnline('get', chave), {
+      mode: 'cors', cache: 'no-store', credentials: 'omit',
+      referrerPolicy: 'no-referrer'
+    }).then(function (resposta) {
+      if (resposta.status === 404) return 0; // contador ainda não nasceu
+      if (!resposta.ok) throw new Error('contador HTTP ' + resposta.status);
+      return resposta.json();
+    }).then(function (dados) {
+      if (typeof dados === 'number') return dados;
+      var valor = dados && Number(dados.value);
+      if (!isFinite(valor)) throw new Error('contador sem valor');
+      return valor;
+    });
+  }
+  function lerContadoresOnline(chaves, buscar) {
+    var valores = {}, falhas = [];
+    return Promise.all((chaves || []).map(function (chave) {
+      return lerContadorOnline(chave, buscar).then(function (valor) {
+        valores[chave] = valor;
+      }).catch(function () {
+        valores[chave] = null;
+        falhas.push(chave);
+      });
+    })).then(function () {
+      return { valores: valores, falhas: falhas };
+    });
   }
 
   // ---------- Resumo para as métricas (função pura, testável) ----------
@@ -1546,8 +1675,39 @@ window.PintsLarCatalogoPublico = [
       return Array.isArray(lista) ? lista : [];
     } catch (e) { return []; }
   }
-  // Único ponto de saída dos eventos. Hoje grava local; com servidor,
-  // o mesmo evento vai por sendBeacon/fetch sem mudar quem chama.
+  function baterContadorOnline(chave) {
+    if (typeof fetch === 'undefined') return;
+    try {
+      fetch(urlContadorOnline('hit', chave), {
+        mode: 'cors', cache: 'no-store', credentials: 'omit',
+        referrerPolicy: 'no-referrer', keepalive: true
+      }).catch(function () { /* contador fora do ar não trava a loja */ });
+    } catch (e) {}
+  }
+  function enviarContadoresOnline(evento) {
+    if (typeof location === 'undefined' || !ehLojaPublica(location)) return;
+    if (evento.tipo === 'visita') {
+      // Uma visita por sessão do navegador, mesmo trocando de tela na loja.
+      var sessao = armazenamento('sessao');
+      var jaContou = visitaOnlineContada;
+      if (sessao) {
+        try { jaContou = jaContou || !!sessao.getItem(CHAVE_VISITA_ONLINE); }
+        catch (e) {}
+      }
+      if (jaContou) return;
+      visitaOnlineContada = true;
+      if (sessao) {
+        try { sessao.setItem(CHAVE_VISITA_ONLINE, '1'); } catch (e) {}
+      }
+    }
+    var origem = evento.tipo === 'visita'
+      ? origemDaVisita(typeof document !== 'undefined' ? document.referrer : '',
+          location.search)
+      : '';
+    contadoresDoEvento(evento, { origem: origem })
+      .forEach(baterContadorOnline);
+  }
+  // Único ponto de saída dos eventos: detalhe local + totais online.
   function enviarEvento(evento) {
     var store = armazenamento('local');
     if (store) {
@@ -1556,13 +1716,7 @@ window.PintsLarCatalogoPublico = [
           JSON.stringify(limitar(lerEventos().concat([evento]))));
       } catch (e) { /* aparelho sem espaço: métrica não trava a loja */ }
     }
-    if (ENDPOINT_EVENTOS && typeof navigator !== 'undefined' &&
-        navigator.sendBeacon) {
-      try {
-        navigator.sendBeacon(ENDPOINT_EVENTOS,
-          JSON.stringify(evento));
-      } catch (e) {}
-    }
+    enviarContadoresOnline(evento);
     return evento;
   }
   function registrar(tipo, campos) {
@@ -1581,7 +1735,14 @@ window.PintsLarCatalogoPublico = [
   }
 
   return { CHAVE_EVENTOS: CHAVE_EVENTOS, MAX_EVENTOS: MAX_EVENTOS,
+    COLETOR_ONLINE: COLETOR_ONLINE,
     criarEvento: criarEvento, limitar: limitar, resumir: resumir,
+    dataSaoPaulo: dataSaoPaulo, origemDaVisita: origemDaVisita,
+    ehLojaPublica: ehLojaPublica, chaveProdutoOnline: chaveProdutoOnline,
+    contadoresDoEvento: contadoresDoEvento,
+    urlContadorOnline: urlContadorOnline,
+    lerContadorOnline: lerContadorOnline,
+    lerContadoresOnline: lerContadoresOnline,
     lerEventos: lerEventos, enviarEvento: enviarEvento,
     registrar: registrar, limparEventos: limparEventos };
 });
@@ -2697,8 +2858,10 @@ window.PintsLarCatalogoPublico = [
       'segue a garantia legal do CDC. Para começar uma troca, fale com a ' +
       'loja pelo canal de atendimento.</p>'],
     'privacidade': ['Privacidade',
-      '<p>Contamos acessos e cliques de forma <strong>anônima</strong>, ' +
-      'sem nome, e-mail ou telefone, só para melhorar a loja (LGPD).</p>' +
+      '<p>Contamos acessos e cliques de forma <strong>anônima e ' +
+      'agregada</strong>: totais de visita, produto, checkout e WhatsApp, ' +
+      'sem nome, e-mail, telefone ou termo de busca, só para melhorar a ' +
+      'loja (LGPD).</p>' +
       '<p>Os dados que você informa no pedido são usados apenas para ' +
       'processar a compra e a entrega. O e-mail da newsletter é usado ' +
       'só para enviar os achados, e você pode pedir a remoção quando ' +
