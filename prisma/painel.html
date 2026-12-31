@@ -1,59 +1,73 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Painel de Cliques — Prisma Estúdio Visual</title>
-<meta name="robots" content="noindex,nofollow"><link rel="icon" href="logo-icone.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFFFFF"><script>(function(){var t='claro';try{t=localStorage.getItem('prisma_tema')||'claro'}catch(e){}if(t!=='escuro')t='claro';document.documentElement.setAttribute('data-tema',t)})();</script><link rel="icon" href="logo-icone.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--tinta:#F7F5EF;--papel:#10121F;--ciano:#00C2D1;--violeta:#6C4CF1;--magenta:#E63A8A;--magenta-esc:#C2186B;--ambar:#FFB020;--wa:#128C4B;--cinza:#B9BCD0}
+:root{--ciano:#00C2D1;--violeta:#6C4CF1;--magenta:#E63A8A;--magenta-esc:#C2186B;--ambar:#FFB020;--wa:#128C4B}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,Arial,sans-serif;background:#10121F;color:var(--tinta);line-height:1.55}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
 h1,h2,h3{font-family:Sora,Inter,Arial,sans-serif;letter-spacing:-.02em;line-height:1.08}
 a{color:inherit}:focus-visible{outline:3px solid var(--ciano);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:auto;padding:0 20px}
-.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;font-weight:700;color:#00C2D1}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;font-weight:700;color:var(--ciano-texto)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1.02rem}
 .btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#0d743d}
-.btn-ghost{background:transparent;border:2px solid #343A5E;color:var(--tinta);font-family:inherit;cursor:pointer}.btn-ghost:hover{background:#1E2242;border-color:#8A8FB3}
+.btn-ghost{background:transparent;border:2px solid var(--borda);color:var(--tinta);font-family:inherit;cursor:pointer}.btn-ghost:hover{background:var(--hover);border-color:var(--borda-hover)}
 .spectrum{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ciano),var(--violeta),var(--magenta),var(--ambar))}
-header{position:sticky;top:0;background:rgba(16,18,31,.94);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid #262A45}
+header{position:sticky;top:0;background:var(--cabecalho);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid var(--linha)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
 .nav img{height:52px}.nav nav{display:flex;gap:22px}.nav nav a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.menu-btn{display:none;background:none;border:2px solid #343A5E;color:var(--tinta);border-radius:12px;min-width:48px;min-height:48px;font-size:1.2rem}
-@media(max-width:760px){.nav nav{display:none;position:absolute;top:76px;left:0;right:0;background:#10121F;flex-direction:column;padding:16px 20px;border-bottom:1px solid #262A45}.nav nav.aberto{display:flex}.menu-btn{display:block}.nav .btn{display:none}}
+.menu-btn{display:none;background:none;border:2px solid var(--borda);color:var(--tinta);border-radius:12px;min-width:48px;min-height:48px;font-size:1.2rem}
+@media(max-width:760px){.nav nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--fundo);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--linha)}.nav nav.aberto{display:flex}.menu-btn{display:block}.nav .btn{display:none}}
 .hero{padding:64px 0 56px;position:relative;overflow:hidden}
 .hero h1{font-size:clamp(2.4rem,6vw,4.3rem);max-width:13ch}
 .hero p{font-size:1.18rem;color:var(--cinza);max-width:56ch;margin:20px 0 30px}
 .hero .acoes{display:flex;gap:14px;flex-wrap:wrap}
-.local{display:inline-flex;gap:8px;align-items:center;border:1px solid #343A5E;border-radius:999px;padding:8px 16px;font-weight:600;margin-bottom:22px}
+.local{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--borda);border-radius:999px;padding:8px 16px;font-weight:600;margin-bottom:22px}
 .dot{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:pulsa 2s infinite}
 @keyframes pulsa{70%{box-shadow:0 0 0 9px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
 @media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
 section{padding:60px 0}section h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:10px 0 14px}
 .sub{color:var(--cinza);max-width:62ch;margin-bottom:34px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.card{background:#171A2E;border:1px solid #262A45;border-radius:20px;padding:26px;border-top:6px solid var(--cor,#6C4CF1)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:26px;border-top:6px solid var(--cor,#6C4CF1)}
 .card h3{font-size:1.35rem;margin-bottom:10px}.card p{color:var(--cinza);margin-bottom:18px}
-.card a{font-weight:700;color:#00C2D1;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
-.claro{background:var(--papel);color:var(--tinta)}.claro .sub{color:#B9BCD0}
+.card a{font-weight:700;color:var(--ciano-texto);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.claro{background:var(--papel);color:var(--tinta)}.claro .sub{color:var(--cinza)}
 .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.passo{background:#171A2E;border-radius:20px;padding:24px;border:1px solid #262A45}
+.passo{background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--linha)}
 .passo b{font-family:Sora;font-size:2rem;color:var(--violeta)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{border:1.5px solid #343A5E;border-radius:999px;padding:10px 18px;font-weight:600}
-details{background:#171A2E;border:1px solid #262A45;border-radius:16px;padding:18px 22px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{border:1.5px solid var(--borda);border-radius:999px;padding:10px 18px;font-weight:600}
+details{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:18px 22px;margin-bottom:12px}
 summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
 details p{color:var(--cinza);margin-top:8px}
 .cta-final{text-align:center}.cta-final h2{max-width:20ch;margin-inline:auto}
-footer{border-top:1px solid #262A45;padding:36px 0 110px;color:var(--cinza)}
+footer{border-top:1px solid var(--linha);padding:36px 0 110px;color:var(--cinza)}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--wa);color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:16px 22px;box-shadow:0 10px 30px rgba(16,18,31,.22);min-height:56px;display:inline-flex;align-items:center}
 
 .num{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:26px 0}
 .num .card{border-top:none;text-align:center}.num b{font-family:Sora;font-size:2.4rem;display:block}
-table{width:100%;border-collapse:collapse;background:#171A2E;border-radius:16px;overflow:hidden}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #262A45}th{color:var(--ciano)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--linha)}th{color:var(--ciano-texto)}
 .barra{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ciano),var(--violeta),var(--magenta),var(--ambar));min-width:4px}
 .acoes{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
 button.btn{border:none;cursor:pointer;font-family:inherit}
-</style></head><body><main class="wrap" style="padding-top:40px;padding-bottom:60px">
-<img src="logo-prisma.svg" alt="Prisma Estúdio Visual" style="height:60px">
+
+/* Tema 31/12/2026 (pedido de Gustavo): branco por padrao, opcao no topo
+   para mudar claro/escuro, escolha lembrada no aparelho. Logos intactas:
+   catavento centro transparente simples, sem anel; no claro mostra o
+   branco, no escuro mostra a Tinta. */
+:root{color-scheme:light;--fundo:#FFFFFF;--card:#F7F5EF;--card2:#EFECE3;--texto:#10121F;--cinza:#454A63;--linha:#E3DED2;--borda:#CFC9B8;--borda-hover:#8A8FB3;--hover:#EFECE3;--cabecalho:rgba(255,255,255,.94);--rotulo:rgba(255,255,255,.94);--campo:#FFFFFF;--tinta:var(--texto);--papel:var(--fundo);--ciano-texto:#007A86;--magenta-texto:#C2186B;--ambar-texto:#9A6200;--violeta-texto:#5B3BD6}
+:root[data-tema="escuro"]{color-scheme:dark;--fundo:#10121F;--card:#171A2E;--card2:#12142A;--texto:#F7F5EF;--cinza:#B9BCD0;--linha:#262A45;--borda:#343A5E;--borda-hover:#8A8FB3;--hover:#1E2242;--cabecalho:rgba(16,18,31,.94);--rotulo:rgba(23,26,46,.92);--campo:#10121F;--ciano-texto:#00C2D1;--magenta-texto:#E63A8A;--ambar-texto:#FFB020;--violeta-texto:#8B73FF}
+body{background:var(--fundo);color:var(--texto);transition:background-color .25s ease,color .25s ease}
+.tema-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid var(--borda);background:transparent;color:var(--texto);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;white-space:nowrap}
+.tema-btn:hover{background:var(--hover);border-color:var(--borda-hover)}
+.tema-btn .tema-icone{font-size:1.05rem;line-height:1}
+.tema-topo{display:flex;justify-content:flex-end;max-width:1120px;margin:auto;padding:16px 20px 0}
+@media(max-width:640px){.tema-btn{padding:8px 12px;font-size:.85rem}.nav{gap:10px}.nav img{height:44px}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style></head><body><div class="tema-topo"><button type="button" class="tema-btn" id="tema-trocar" data-track="tema-trocar" aria-pressed="false" aria-label="Mudar para tema escuro"><span class="tema-icone" aria-hidden="true">☾</span><span class="tema-texto">Tema escuro</span></button></div><main class="wrap" style="padding-top:24px;padding-bottom:60px">
+<img class="logo-tema" src="logo-prisma-claro.svg" alt="Prisma Estúdio Visual" style="height:60px">
 <h1 style="margin:18px 0 8px">Painel de cliques e rastreio</h1>
 <p class="sub">Visitas e cliques registrados em todo o site (site + página de links), neste aparelho. Para contar todos os visitantes, ligamos o coletor online — é o próximo passo.</p>
 <div class="num">
@@ -70,6 +84,7 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 <a class="btn btn-wa" href="links.html">Abrir página de links</a>
 <a class="btn btn-ghost" href="index.html">Abrir site</a>
 </div></main>
+<script>(function(){var raiz=document.documentElement,btn=document.getElementById('tema-trocar');function aplica(t){raiz.setAttribute('data-tema',t);var escuro=t==='escuro';document.querySelectorAll('img.logo-tema').forEach(function(img){img.src=escuro?'logo-prisma.svg':'logo-prisma-claro.svg'});var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',escuro?'#10121F':'#FFFFFF');if(btn){btn.setAttribute('aria-pressed',escuro?'true':'false');btn.setAttribute('aria-label',escuro?'Mudar para tema claro':'Mudar para tema escuro');var ic=btn.querySelector('.tema-icone'),tx=btn.querySelector('.tema-texto');if(ic)ic.textContent=escuro?'\u2600':'\u263E';if(tx)tx.textContent=escuro?'Tema claro':'Tema escuro'}}aplica(raiz.getAttribute('data-tema')==='escuro'?'escuro':'claro');if(btn)btn.addEventListener('click',function(){var novo=raiz.getAttribute('data-tema')==='escuro'?'claro':'escuro';try{localStorage.setItem('prisma_tema',novo)}catch(e){}aplica(novo)})})();</script>
 <script>
 var ev=[];try{ev=JSON.parse(localStorage.getItem('prisma_rastreio_v1'))||[]}catch(e){}
 var visitas=ev.filter(function(x){return x.tipo==='visita'}),cliques=ev.filter(function(x){return x.tipo==='clique'});
