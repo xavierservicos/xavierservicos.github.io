@@ -385,6 +385,24 @@ button:active,.btn:active{transform:scale(.97)}
 .hashtags{color:var(--terra-esc);font-size:.92rem;line-height:1.5;word-break:break-word}
 @media (max-width:560px){.aba-nicho{min-height:52px;padding:9px 13px}.subcategorias{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.chip-sub{flex:0 0 auto}}
 
+/* Faixa de bandeiras (selos em código, sem imagem externa) */
+.pagamentos-texto{font-weight:800;color:var(--texto);margin:0 0 10px}
+.pagamentos-centro{text-align:center;margin:14px 0 8px}
+.faixa-bandeiras{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.bandeiras-centro{justify-content:center;margin:0 0 18px}
+.bandeiras-checkout{margin:2px 0 4px}
+.bandeira{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:7px 13px;border:1px solid var(--borda);border-radius:10px;background:#fff;color:var(--texto);font-weight:800;line-height:1.05;text-align:center}
+.bandeira-pix i{width:16px;height:16px;flex:0 0 16px;background:#32BCAD;transform:rotate(45deg);border-radius:4px}
+.bandeira-visa{color:#1A1F71;font-style:italic;letter-spacing:.06em;font-size:1.05rem}
+.bandeira-mastercard{font-size:.86rem}
+.bandeira-elo{background:#111;color:#FFCB05;border-color:#111;font-size:1.05rem;letter-spacing:.02em}
+.bandeira-hipercard{background:#B3131B;border-color:#B3131B;color:#fff;font-style:italic}
+.bandeira-amex{background:#2E77BC;border-color:#2E77BC;color:#fff;font-size:.62rem;letter-spacing:.08em}
+.bandeira-apple{background:#111;border-color:#111;color:#fff}
+.bandeira-google{color:#3C4043}
+.bandeira-google .g-azul{color:#4285F4;font-size:1.1rem}
+@media(max-width:480px){.bandeira{min-height:38px;padding:6px 10px;font-size:.9rem}.bandeira-amex{font-size:.58rem}}
+
 </style>
 </head>
 <body>
@@ -410,8 +428,8 @@ button:active,.btn:active{transform:scale(.97)}
       <div><strong>Prazo e origem claros</strong>
       <span>Prazo real na página de cada produto, com rastreio após o envio</span></div></div>
     <div class="selo"><span class="selo-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span>
-      <div><strong>Pix e cartão de crédito</strong>
-      <span>Formas de pagamento da loja, sem surpresa no checkout</span></div></div>
+      <div><strong>Pix e cartão de crédito em até 12x</strong>
+      <span>Visa, Mastercard, Elo, Hipercard, Amex, Apple Pay e Google Pay</span></div></div>
   </div>
   <div class="rodape-colunas">
     <nav aria-label="Institucional">
@@ -458,9 +476,16 @@ button:active,.btn:active{transform:scale(.97)}
   </div>
   <div class="rodape-pagamentos">
     <h2>Formas de pagamento</h2>
-    <div class="pagamentos">
-      <span class="pagamento pix"><i aria-hidden="true"></i>Pix</span>
-      <span class="pagamento cartao"><i aria-hidden="true"></i>Cartão de crédito</span>
+    <p class="pagamentos-texto">Pix e cartão de crédito em até 12x</p>
+    <div class="faixa-bandeiras" role="list" aria-label="Bandeiras e formas aceitas: Pix, Visa, Mastercard, Elo, Hipercard, American Express, Apple Pay e Google Pay">
+      <span class="bandeira bandeira-pix"><i aria-hidden="true"></i>Pix</span>
+      <span class="bandeira bandeira-visa">VISA</span>
+      <span class="bandeira bandeira-mastercard"><svg aria-hidden="true" viewBox="0 0 36 22" width="36" height="22"><circle cx="14" cy="11" r="9" fill="#EB001B"/><circle cx="22" cy="11" r="9" fill="#F79E1B" fill-opacity=".85"/></svg>Mastercard</span>
+      <span class="bandeira bandeira-elo">elo</span>
+      <span class="bandeira bandeira-hipercard">Hipercard</span>
+      <span class="bandeira bandeira-amex">AMERICAN<br>EXPRESS</span>
+      <span class="bandeira bandeira-apple"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z"/></svg>Pay</span>
+      <span class="bandeira bandeira-google"><span aria-hidden="true"><b class="g-azul">G</b></span>Pay</span>
     </div>
     <p>Pagamento na página segura da InfinitePay: Pix pelo preço cheio
     ou cartão de crédito em até 12x.</p>
@@ -4261,6 +4286,35 @@ window.PintsLarCatalogoPublico = [
     atualizarCarrinhoTopo(); rotear();
   });
 
+
+  // Faixa de bandeiras aceitas no checkout InfinitePay (Pix + crédito).
+  // Selos em código, sem imagem externa: o checkout online da
+  // InfinitePay aceita Pix e cartão de crédito.
+  function faixaBandeiras(classe) {
+    return '<div class="faixa-bandeiras ' + (classe || '') + '" role="list" ' +
+      'aria-label="Bandeiras e formas aceitas: Pix, Visa, Mastercard, Elo, ' +
+      'Hipercard, American Express, Apple Pay e Google Pay">' +
+      '<span class="bandeira bandeira-pix"><i aria-hidden="true"></i>Pix</span>' +
+      '<span class="bandeira bandeira-visa">VISA</span>' +
+      '<span class="bandeira bandeira-mastercard"><svg aria-hidden="true" ' +
+      'viewBox="0 0 36 22" width="36" height="22"><circle cx="14" cy="11" ' +
+      'r="9" fill="#EB001B"/><circle cx="22" cy="11" r="9" fill="#F79E1B" ' +
+      'fill-opacity=".85"/></svg>Mastercard</span>' +
+      '<span class="bandeira bandeira-elo">elo</span>' +
+      '<span class="bandeira bandeira-hipercard">Hipercard</span>' +
+      '<span class="bandeira bandeira-amex">AMERICAN<br>EXPRESS</span>' +
+      '<span class="bandeira bandeira-apple"><svg aria-hidden="true" ' +
+      'viewBox="0 0 24 24" width="17" height="17" fill="currentColor">' +
+      '<path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9' +
+      '-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 ' +
+      '2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 ' +
+      '3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.7z' +
+      'M14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 ' +
+      '1 .1 2.1-.6 2.8-1.4z"/></svg>Pay</span>' +
+      '<span class="bandeira bandeira-google"><span aria-hidden="true">' +
+      '<b class="g-azul">G</b></span>Pay</span></div>';
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -4782,9 +4836,11 @@ window.PintsLarCatalogoPublico = [
       '<label class="check-foto"><input type="checkbox" id="com-foto"' +
       (filtro.comFoto ? ' checked' : '') + '> Só com foto</label></div>' +
       '<div class="confianca"><span>Pix pelo preço anunciado</span>' +
-      '<span>Cartão em até 12x</span>' +
+      '<span>Cartão de crédito em até 12x</span>' +
       '<span>Prazo e origem na página do produto</span>' +
       '<span>Troca em até 7 dias (CDC)</span></div>' +
+      '<p class="pagamentos-texto pagamentos-centro">Pix e cartão de ' +
+      'crédito em até 12x</p>' + faixaBandeiras('bandeiras-centro') +
       '<section id="grade" aria-live="polite"></section>' +
       '<section><h2>Como funciona</h2><ol>' +
       '<li>Você escolhe o achado e paga no Pix ou no cartão, na página segura da InfinitePay.</li>' +
@@ -5195,6 +5251,8 @@ window.PintsLarCatalogoPublico = [
       C.formatarBRL(cond.valorParcela) + '</small></span></label>' +
       '<p class="nota">Você confirma o pagamento na página segura da ' +
       'InfinitePay. A PintsLar nunca pede senha do seu banco ou cartão.</p>' +
+      '<p class="pagamentos-texto">Pix e cartão de crédito em até 12x</p>' +
+      faixaBandeiras('bandeiras-checkout') +
       '</fieldset>' +
       '<div id="erro-pagamento" role="alert"></div>' +
       '<button type="submit" class="btn-pagar" id="btn-pagar">' +
@@ -5340,7 +5398,11 @@ window.PintsLarCatalogoPublico = [
       'código de rastreio.</p>'],
     'pagamento': ['Formas de pagamento',
       '<p>A PintsLar aceita <strong>Pix e cartão de crédito em até ' +
-      '12x</strong>, pelo checkout da InfinitePay.</p><p>Você escolhe a ' +
+      '12x</strong>, pelo checkout da InfinitePay.</p>' +
+      faixaBandeiras('') +
+      '<p>Bandeiras e carteiras aceitas: Visa, Mastercard, Elo, ' +
+      'Hipercard, American Express, Apple Pay e Google Pay.</p>' +
+      '<p>Você escolhe a ' +
       'forma aqui e confirma o pagamento na página segura da ' +
       'InfinitePay. A PintsLar nunca pede senha do banco ou do cartão.</p>'],
     'garantia': ['Garantia',
