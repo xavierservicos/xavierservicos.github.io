@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src https://api.checkout.infinitepay.io https://abacus.jasoncameron.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="p:domain_verify" content="ebe05970dec338862304e36bbf0ed373"/>
 <title>PintsLar — casa prática e organização</title>
 <meta name="description" content="Achados de casa prática e organização a partir de R$ 69,90. Cozinha, banheiro e decoração, no Pix ou cartão em até 12x. Veja os achados.">
 <meta name="robots" content="index,follow">
@@ -404,6 +405,15 @@ button:active,.btn:active{transform:scale(.97)}
 .bandeira-google{color:#3C4043}
 .bandeira-google .g-azul{color:#4285F4;font-size:1.1rem}
 @media(max-width:480px){.bandeira{min-height:38px;padding:6px 10px;font-size:.9rem}.bandeira-amex{font-size:.58rem}}
+.secao-categoria{margin-top:2.5rem}
+.secao-cabecalho{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.secao-cabecalho h2{margin:0}
+.newsletter-home{margin:2.5rem 0;padding:1.5rem;border:1px solid var(--borda);border-radius:16px;background:var(--superficie,#EFEFEF)}
+.form-newsletter{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.form-newsletter input[type=email]{flex:1 1 220px;min-height:48px;padding:.7rem 1rem;border:1px solid var(--borda);border-radius:24px;font:inherit}
+.news-consentimento{display:flex;gap:.5rem;align-items:flex-start;flex-basis:100%;font-size:.9rem}
+.news-consentimento input{width:20px;height:20px;flex:0 0 20px}
+.preco,.preco-pix,.parcelas{font-variant-numeric:tabular-nums}
 
 </style>
 </head>
@@ -460,13 +470,14 @@ button:active,.btn:active{transform:scale(.97)}
       <a href="#/" data-cat-rodape="Decoração e conforto">Decoração e conforto</a>
     </nav>
     <div class="rodape-news">
-      <h2>Receba os achados</h2>
-      <p>Novidades de casa prática e organização, sem spam.</p>
+      <h2>Receba e-mails sobre achados novos</h2>
+      <p>Novidades de casa prática e organização, sem spam. Envios começam com a ativação da ferramenta de e-mail.</p>
       <form id="form-newsletter">
         <label class="sr" for="newsletter-email">Seu e-mail</label>
         <input id="newsletter-email" name="email" type="email" required
           placeholder="voce@email.com…" autocomplete="email" spellcheck="false">
         <button type="submit">Quero receber</button>
+        <label class="news-consentimento"><input type="checkbox" id="newsletter-consentimento" required> Aceito receber e-mails da PintsLar e posso sair quando quiser (LGPD).</label>
       </form>
       <p class="rodape-news-ok" id="newsletter-ok" role="status" hidden>
         Pronto! Seu e-mail ficou guardado para receber os achados.</p>
@@ -496,8 +507,9 @@ button:active,.btn:active{transform:scale(.97)}
     <p><strong>PintsLar</strong> — casa prática e bonita, escolhida um achado
     de cada vez. © <span id="ano-atual">2026</span> PintsLar. Todos os
     direitos reservados.</p>
-    <p class="rodape-fiscal">Razão social, CNPJ e endereço serão exibidos
-    aqui na abertura oficial da loja.</p>
+    <p class="rodape-fiscal">GHJ SOLUÇÕES PÚBLICAS LTDA · CNPJ
+    66.541.484/0001-94<br>Rua Marechal Floriano Peixoto, 342 — Centro,
+    Esmeraldas/MG · CEP 32800-102</p>
     <p>Contamos acessos e cliques de forma anônima e agregada, sem dados
     pessoais, para melhorar a loja (LGPD).</p>
   </div>
@@ -529,9 +541,8 @@ button:active,.btn:active{transform:scale(.97)}
         'Mesa e bandejas', 'Velas e clima'] }
   ];
   // Frente da loja: poucos destaques, priorizando os postados no Pinterest.
-  var DESTAQUES_FRENTE = ['pintslar-01', 'pintslar-04', 'pintslar-33',
-    'pintslar-35', 'pintslar-02', 'pintslar-03', 'pintslar-16',
-    'pintslar-50'];
+  var DESTAQUES_FRENTE = ['pintslar-33', 'pintslar-35', 'pintslar-04',
+    'pintslar-16', 'pintslar-50', 'pintslar-61'];
   function publicados(produtos) {
     return (produtos || []).filter(function (x) {
       return x.status === 'publicado'; });
@@ -5752,7 +5763,7 @@ window.PintsLarCatalogoPublico = [
     var abas = '<button type="button" role="tab" class="aba-nicho' +
       (!filtro.categoria ? ' ativo' : '') + '" data-cat="" aria-selected="' +
       (!filtro.categoria) + '">Destaques<small>' +
-      C.destaquesFrente(db.produtos, 8).length + ' produtos</small></button>' +
+      C.destaquesFrente(db.produtos, 6).length + ' produtos</small></button>' +
       nichos.map(function (n) {
         var ativo = filtro.categoria === n.categoria;
         return '<button type="button" role="tab" class="aba-nicho' +
@@ -5781,7 +5792,7 @@ window.PintsLarCatalogoPublico = [
       '<div class="busca"><label class="sr" for="busca">Buscar na PintsLar</label>' +
       '<input id="busca" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar organizador, cozinha, banheiro…" value="' +
       esc(filtro.busca) + '"><div id="sugestoes-busca" class="sugestoes" hidden></div></div></section>' +
-      (filtro.categoria || filtro.busca ? '' : htmlRotacao()) +
+      '' +
       '<section aria-label="Comprar por categoria"><h2>Comprar por categoria</h2>' +
       '<div class="abas-nichos" role="tablist" ' +
       'aria-label="Nichos da PintsLar">' + abas + '</div>' + subs +
@@ -5807,6 +5818,20 @@ window.PintsLarCatalogoPublico = [
       '<p class="pagamentos-texto pagamentos-centro">Pix e cartão de ' +
       'crédito em até 12x</p>' + faixaBandeiras('bandeiras-centro') +
       '<section id="grade" aria-live="polite"></section>' +
+      '<section class="newsletter-home" aria-label="Newsletter">' +
+      '<h2>Receba e-mails sobre achados novos</h2>' +
+      '<p>Novidades de casa prática e organização, sem spam. ' +
+      'Envios começam com a ativação da ferramenta de e-mail.</p>' +
+      '<form id="form-newsletter-home" class="form-newsletter">' +
+      '<label class="sr" for="newsletter-home-email">Seu e-mail</label>' +
+      '<input id="newsletter-home-email" name="email" type="email" required ' +
+      'placeholder="voce@email.com…" autocomplete="email" spellcheck="false">' +
+      '<button type="submit">Quero receber</button>' +
+      '<label class="news-consentimento"><input type="checkbox" ' +
+      'id="newsletter-home-consentimento" required> Aceito receber e-mails ' +
+      'da PintsLar e posso sair quando quiser (LGPD).</label></form>' +
+      '<p class="rodape-news-ok" id="newsletter-home-ok" role="status" hidden>' +
+      'Pronto! Seu e-mail ficou guardado para receber os achados.</p></section>' +
       '<section><h2>Como funciona</h2><ol>' +
       '<li>Você escolhe o achado e paga no Pix ou no cartão, na página segura da InfinitePay.</li>' +
       '<li>A PintsLar confirma o pedido, separa e envia pra você.</li>' +
@@ -5820,10 +5845,10 @@ window.PintsLarCatalogoPublico = [
       'cheio ou cartão de crédito em até 12x, na página segura da ' +
       'InfinitePay.</p></details></section>';
     montarRotacao(); ligarZoom(app);
-    desenharGrade();
+    desenharGrade(); ligarNewsletterHome();
     var publicadosSeo = C.filtrarAvancado(db.produtos, filtro);
     if (!filtro.categoria && !filtro.busca)
-      publicadosSeo = C.destaquesFrente(db.produtos, 8);
+      publicadosSeo = C.destaquesFrente(db.produtos, 6);
     definirSeo(filtro.categoria
       ? (filtro.subcategoria ? filtro.subcategoria + ' · ' : '') +
         filtro.categoria + ' | PintsLar' : TITULO_LOJA,
@@ -5912,7 +5937,7 @@ window.PintsLarCatalogoPublico = [
     // o restante fica organizado atrás das abas por nicho.
     var frente = !filtro.categoria && !filtro.busca &&
       !filtro.precoMax && !filtro.comFoto;
-    var produtos = frente ? C.destaquesFrente(db.produtos, 8)
+    var produtos = frente ? C.destaquesFrente(db.produtos, 6)
       : C.filtrarAvancado(db.produtos, filtro);
     if (!produtos.length) {
       var publicados = C.filtrarProdutos(db.produtos, '', '');
@@ -5937,14 +5962,7 @@ window.PintsLarCatalogoPublico = [
       });
       return;
     }
-    grade.innerHTML = '<h2>' + esc(frente ? 'Destaques da casa'
-        : (filtro.subcategoria || filtro.categoria || 'Achados da casa')) +
-      '</h2><p class="resultado-contagem">' +
-      (frente ? 'Poucos achados na frente; o restante está nas abas ' +
-        'por nicho, logo acima. ' : '') + 'Exibindo ' +
-      produtos.length + (produtos.length === 1 ? ' produto' : ' produtos') +
-      '</p><div class="masonry">' +
-      produtos.map(function (p) {
+    function cardHtml(p) {
       return '<article class="pin-card">' +
         (p.foto ? htmlFoto(p)
           : '<div class="sem-foto" role="img" aria-label="Foto oficial em breve">Foto oficial em breve</div>') +
@@ -5956,7 +5974,44 @@ window.PintsLarCatalogoPublico = [
         '<div class="acoes"><a class="btn secundario" href="#/produto/' + esc(p.id) +
         '">Ver produto</a><button data-add="' + esc(p.id) + '">Comprar</button></div>' +
         '</div></article>';
-    }).join('') + '</div>';
+    }
+    if (frente) {
+      var idsDestaque = produtos.map(function (p) { return p.id; });
+      var secoes = C.nichosComContagem(db.produtos).map(function (n) {
+        var tres = C.filtrarProdutos(db.produtos, '', n.categoria)
+          .filter(function (p) { return idsDestaque.indexOf(p.id) === -1; })
+          .slice(0, 3);
+        if (!tres.length) return '';
+        return '<section class="secao-categoria" aria-label="' +
+          esc(n.categoria) + '"><div class="secao-cabecalho"><h2>' +
+          esc(n.categoria) + '</h2><button type="button" class="btn secundario" ' +
+          'data-ver-categoria="' + esc(n.categoria) + '">Ver categoria (' +
+          n.total + ')</button></div><div class="masonry">' +
+          tres.map(cardHtml).join('') + '</div></section>';
+      }).join('');
+      grade.innerHTML = '<h2>Destaques</h2>' +
+        '<p class="resultado-contagem">Os 6 achados mais bonitos na frente. ' +
+        'Role para ver 3 de cada categoria, ou use a busca e as abas.</p>' +
+        '<div class="masonry">' + produtos.map(cardHtml).join('') + '</div>' +
+        secoes;
+      grade.querySelectorAll('[data-ver-categoria]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          filtro.categoria = b.dataset.verCategoria;
+          filtro.subcategoria = ''; filtro.busca = '';
+          history.replaceState(null, '', urlVitrine());
+          telaVitrine();
+          var g = document.getElementById('grade');
+          if (g) g.scrollIntoView();
+        });
+      });
+    } else {
+      grade.innerHTML = '<h2>' +
+        esc(filtro.subcategoria || filtro.categoria || 'Achados da casa') +
+        '</h2><p class="resultado-contagem">Exibindo ' + produtos.length +
+        (produtos.length === 1 ? ' produto' : ' produtos') +
+        '</p><div class="masonry">' + produtos.map(cardHtml).join('') +
+        '</div>';
+    }
     grade.querySelectorAll('[data-add]').forEach(function (b) {
       b.addEventListener('click', function () { adicionarAoCarrinho(b.dataset.add); });
     });
@@ -6443,24 +6498,38 @@ window.PintsLarCatalogoPublico = [
       if ((location.hash || '#/') === '#/') telaVitrine();
     });
   });
-  var formNews = document.getElementById('form-newsletter');
-  if (formNews) formNews.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var email = document.getElementById('newsletter-email').value
-      .trim().toLowerCase().slice(0, 254);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
-    try {
-      var lista = JSON.parse(
-        localStorage.getItem('pintslar_newsletter') || '[]');
-      if (!Array.isArray(lista)) lista = [];
-      if (lista.indexOf(email) === -1 && lista.length < 50)
-        lista.push(email);
-      localStorage.setItem('pintslar_newsletter', JSON.stringify(lista));
-    } catch (e) { /* sem armazenamento: só confirma na tela */ }
-    R.registrar('newsletter', { alvo: 'newsletter' }); // sem o e-mail
-    formNews.hidden = true;
-    document.getElementById('newsletter-ok').hidden = false;
-  });
+  function ligarNewsletter(form, campoEmail, consentimento, ok) {
+    if (!form) return;
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var email = campoEmail.value.trim().toLowerCase().slice(0, 254);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        campoEmail.focus(); return; }
+      if (consentimento && !consentimento.checked) {
+        consentimento.focus(); return; }
+      try {
+        var lista = JSON.parse(
+          localStorage.getItem('pintslar_newsletter') || '[]');
+        if (!Array.isArray(lista)) lista = [];
+        if (lista.indexOf(email) === -1 && lista.length < 50)
+          lista.push(email);
+        localStorage.setItem('pintslar_newsletter', JSON.stringify(lista));
+      } catch (e) { /* sem armazenamento: só confirma na tela */ }
+      R.registrar('newsletter', { alvo: 'newsletter' }); // sem o e-mail
+      form.hidden = true;
+      if (ok) ok.hidden = false;
+    });
+  }
+  function ligarNewsletterHome() {
+    ligarNewsletter(document.getElementById('form-newsletter-home'),
+      document.getElementById('newsletter-home-email'),
+      document.getElementById('newsletter-home-consentimento'),
+      document.getElementById('newsletter-home-ok'));
+  }
+  ligarNewsletter(document.getElementById('form-newsletter'),
+    document.getElementById('newsletter-email'),
+    document.getElementById('newsletter-consentimento'),
+    document.getElementById('newsletter-ok'));
   var ano = document.getElementById('ano-atual');
   if (ano) ano.textContent = new Date().getFullYear();
 
