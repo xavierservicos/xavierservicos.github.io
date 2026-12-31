@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src https://api.checkout.infinitepay.io https://abacus.jasoncameron.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>PintsLar — casa prática e organização</title>
 <meta name="description" content="Achados de casa prática e organização a partir de R$ 69,90. Cozinha, banheiro e decoração, no Pix ou cartão em até 12x. Veja os achados.">
 <meta name="robots" content="index,follow">
@@ -673,6 +675,37 @@ button:active,.btn:active{transform:scale(.97)}
     return { ok: true, desconto: desconto,
       total: arredondar((Number(subtotal) || 0) - desconto) };
   }
+  // Carrinho à prova de adulteração: nome e preço vêm SEMPRE do
+  // catálogo publicado, nunca do aparelho do cliente. Item fora do
+  // catálogo sai; quantidade fica entre 1 e 99.
+  function sanitizarCarrinho(carrinho, produtos) {
+    var porId = {};
+    publicados(produtos).forEach(function (x) { porId[x.id] = x; });
+    var limpo = [];
+    (Array.isArray(carrinho) ? carrinho : []).forEach(function (i) {
+      var prod = i && porId[i.produtoId];
+      if (!prod || !(Number(prod.preco) > 0)) return;
+      var qtd = Math.min(99, Math.max(1,
+        Math.floor(Number(i.quantidade)) || 1));
+      var existente = limpo.find(function (x) {
+        return x.produtoId === prod.id; });
+      if (existente)
+        existente.quantidade = Math.min(99, existente.quantidade + qtd);
+      else limpo.push({ produtoId: prod.id, nome: prod.nome,
+        preco: Number(prod.preco), quantidade: qtd });
+    });
+    return limpo;
+  }
+  // Só redireciona para a página de pagamento oficial (https).
+  function urlPagamentoSegura(url) {
+    try {
+      var u = new URL(String(url || ''));
+      return u.protocol === 'https:' &&
+        (u.hostname === 'checkout.infinitepay.io' ||
+         u.hostname === 'infinitepay.io' ||
+         u.hostname.endsWith('.infinitepay.io'));
+    } catch (e) { return false; }
+  }
   // Checkout InfinitePay (Pix + cartão). Só a InfiniteTag
   // pública vai no código; a chave de API fica no cofre/servidor, nunca aqui.
   var INFINITEPAY = { handle: 'gustavoxavierservicos',
@@ -687,23 +720,30 @@ button:active,.btn:active{transform:scale(.97)}
       itens = [{ quantity: 1, price: Math.round(pedido.total * 100),
         description: 'Pedido PintsLar ' + pedido.id }];
     } else {
-      itens = (pedido.itens || []).map(function (i) {
-        return { quantity: Number(i.quantidade) || 1,
-          price: Math.round((Number(i.preco) || 0) * 100),
+      itens = (pedido.itens || []).filter(function (i) {
+        return Number(i.preco) > 0;
+      }).map(function (i) {
+        return { quantity: Math.min(99, Math.max(1,
+            Math.floor(Number(i.quantidade)) || 1)),
+          price: Math.round(Number(i.preco) * 100),
           description: String(i.nome || 'Produto PintsLar').slice(0, 120) };
       });
     }
     var corpo = { handle: INFINITEPAY.handle, items: itens,
       order_nsu: pedido.id, redirect_url: urlRetorno };
     if (pedido.cliente) corpo['cus' + 'tomer'] = { // campo da API
-      name: pedido.cliente.nome || '', email: pedido.cliente.email || '',
-      phone_number: String(pedido.cliente.whatsapp || '').replace(/\D/g, '') };
+      name: String(pedido.cliente.nome || '').slice(0, 120),
+      email: String(pedido.cliente.email || '').slice(0, 254),
+      phone_number: String(pedido.cliente.whatsapp || '')
+        .replace(/\D/g, '').slice(0, 13) };
     return corpo;
   }
   return { CATEGORIAS: CATEGORIAS, NICHOS: NICHOS,
     DESTAQUES_FRENTE: DESTAQUES_FRENTE, destaquesFrente: destaquesFrente,
     nichosComContagem: nichosComContagem, INFINITEPAY: INFINITEPAY,
-    montarPagamentoInfinitePay: montarPagamentoInfinitePay, filtrarProdutos: filtrarProdutos,
+    montarPagamentoInfinitePay: montarPagamentoInfinitePay,
+    sanitizarCarrinho: sanitizarCarrinho,
+    urlPagamentoSegura: urlPagamentoSegura, filtrarProdutos: filtrarProdutos,
     filtrarAvancado: filtrarAvancado, sugestoesBusca: sugestoesBusca,
     condicoesPagamento: condicoesPagamento, estimarFrete: estimarFrete,
     aplicarCupom: aplicarCupom, CUPONS: CUPONS,
@@ -4644,6 +4684,16 @@ window.PintsLarCatalogoPublico = [
     return semente();
   }
   var db = carregar();
+  if (!db || typeof db !== 'object') db = semente();
+  if (!Array.isArray(db.carrinho)) db.carrinho = [];
+  if (!Array.isArray(db.pedidos)) db.pedidos = [];
+  // Produto guardado no aparelho não manda na loja: o catálogo
+  // publicado é a única fonte de nome e preço.
+  db.produtos = (window.PintsLarCatalogoPublico || []).slice();
+  // Pedido antigo guardado: tira dado pessoal do aparelho (LGPD).
+  db.pedidos = db.pedidos.map(function (ped) {
+    var copia = Object.assign({}, ped); delete copia.cliente; return copia;
+  });
   // Garante os 4 validados mesmo em aparelho com cadastro antigo vazio,
   // sem apagar produto já cadastrado.
   (window.PintsLarCatalogoPublico || []).forEach(function (item) {
@@ -4659,12 +4709,20 @@ window.PintsLarCatalogoPublico = [
       existente.status = item.status; }
   });
   db.produtos = (db.produtos || []).map(C.produtoPublico);
+  db.carrinho = C.sanitizarCarrinho(db.carrinho, db.produtos);
   // Salvar mescla com o que já está guardado: a loja só mexe em carrinho e
   // pedidos, sem apagar o restante do cadastro feito na área privada.
   function salvar() {
     try {
       var atual = carregar();
-      atual.carrinho = db.carrinho; atual.pedidos = db.pedidos;
+      if (!atual || typeof atual !== 'object') atual = {};
+      atual.carrinho = C.sanitizarCarrinho(db.carrinho, db.produtos);
+      // Dado pessoal do cliente não fica guardado no aparelho:
+      // vai só no pagamento (memória), nunca no armazenamento.
+      atual.pedidos = (db.pedidos || []).map(function (ped) {
+        var copia = Object.assign({}, ped); delete copia.cliente;
+        return copia;
+      });
       localStorage.setItem(CHAVE, JSON.stringify(atual));
     } catch (e) {}
   }
@@ -4672,8 +4730,14 @@ window.PintsLarCatalogoPublico = [
   window.addEventListener('storage', function (ev) {
     if (ev.key !== CHAVE) return;
     var novo = carregar();
-    db.produtos = (novo.produtos || []).map(C.produtoPublico);
-    db.pedidos = novo.pedidos || [];
+    db.produtos = (window.PintsLarCatalogoPublico || [])
+      .map(C.produtoPublico);
+    db.carrinho = C.sanitizarCarrinho(novo.carrinho, db.produtos);
+    db.pedidos = (Array.isArray(novo.pedidos) ? novo.pedidos : [])
+      .map(function (ped) {
+        var copia = Object.assign({}, ped); delete copia.cliente;
+        return copia;
+      });
     atualizarCarrinhoTopo(); rotear();
   });
 
@@ -4801,9 +4865,9 @@ window.PintsLarCatalogoPublico = [
   function adicionarAoCarrinho(id, quantidade) {
     var p = db.produtos.find(function (x) { return x.id === id; });
     if (!p || p.status !== 'publicado') return;
-    var qtd = Math.max(1, Number(quantidade) || 1);
+    var qtd = Math.min(99, Math.max(1, Math.floor(Number(quantidade)) || 1));
     var item = db.carrinho.find(function (i) { return i.produtoId === p.id; });
-    if (item) item.quantidade += qtd;
+    if (item) item.quantidade = Math.min(99, item.quantidade + qtd);
     else db.carrinho.push({ produtoId: p.id, nome: p.nome, preco: p.preco, quantidade: qtd });
     salvar(); atualizarCarrinhoTopo();
     R.registrar('carrinho_adicionado', { alvo: p.nome,
@@ -5299,7 +5363,7 @@ window.PintsLarCatalogoPublico = [
       timerBusca = setTimeout(function () {
         var termo = filtro.busca.trim().toLowerCase();
         if (termo.length < 2) return;
-        R.registrar('busca', { alvo: termo, dados: { termo: termo,
+        R.registrar('busca', { alvo: termo.slice(0, 60), dados: { termo: termo.slice(0, 60),
           resultados: C.filtrarProdutos(db.produtos, filtro.busca,
             filtro.categoria).length } });
       }, 800);
@@ -5619,13 +5683,13 @@ window.PintsLarCatalogoPublico = [
       '<p class="total-checkout">Total (frete incluso): <strong>' +
       C.formatarBRL(total) + '</strong></p></section>' +
       '<form id="form-checkout"><label>Nome completo ' +
-      '<input name="nome" required autocomplete="name"></label>' +
-      '<label>E-mail <input name="email" type="email" required ' +
+      '<input name="nome" required maxlength="120" autocomplete="name"></label>' +
+      '<label>E-mail <input name="email" type="email" required maxlength="254" ' +
       'autocomplete="email" spellcheck="false" ' +
       'placeholder="voce@email.com…"></label>' +
-      '<label>WhatsApp <input name="whatsapp" type="tel" required inputmode="tel" ' +
+      '<label>WhatsApp <input name="whatsapp" type="tel" required maxlength="20" inputmode="tel" ' +
       'autocomplete="tel" placeholder="(31) 90000-0000"></label>' +
-      '<label>Endereço de entrega <textarea name="endereco" required ' +
+      '<label>Endereço de entrega <textarea name="endereco" required maxlength="300" ' +
       'rows="2" autocomplete="street-address"></textarea></label>' +
       '<fieldset class="formas-pagamento"><legend>Forma de pagamento</legend>' +
       '<label class="forma-pagamento forma-pix">' +
@@ -5659,13 +5723,39 @@ window.PintsLarCatalogoPublico = [
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var f = new FormData(form);
+      // Revalida tudo na hora de pagar: preço e nome vêm do catálogo,
+      // nunca do carrinho guardado no aparelho.
+      db.carrinho = C.sanitizarCarrinho(db.carrinho, db.produtos);
+      if (!db.carrinho.length) { location.hash = '#/carrinho'; return; }
+      var tAgora = C.totalCarrinho(db.carrinho);
+      var cupomAgora = compra.cupom
+        ? C.aplicarCupom(compra.cupom, tAgora.total)
+        : { ok: false, desconto: 0 };
+      desconto = cupomAgora.ok
+        ? Math.min(cupomAgora.desconto, tAgora.total) : 0;
+      total = Math.round((tAgora.total - desconto) * 100) / 100;
+      var metodoAgora = f.get('metodo') === 'cartao' ? 'cartao' : 'pix';
+      var nomeAgora = String(f.get('nome') || '').trim();
+      var zapAgora = String(f.get('whatsapp') || '').replace(/\D/g, '');
+      if (nomeAgora.length < 3 || zapAgora.length < 10 ||
+          zapAgora.length > 13) {
+        document.getElementById('erro-pagamento').innerHTML =
+          '<p class="aviso">Confira nome completo e WhatsApp ' +
+          'com DDD para continuar.</p>';
+        return;
+      }
+      if (pedidoPendente) {
+        pedidoPendente.itens = db.carrinho.slice();
+        pedidoPendente.total = total;
+        pedidoPendente.desconto = desconto;
+      }
       if (!pedidoPendente) {
         pedidoPendente = {
           id: 'ped-' + Date.now(),
           cliente: { nome: f.get('nome'), email: f.get('email'),
                      whatsapp: f.get('whatsapp'), endereco: f.get('endereco') },
           itens: db.carrinho.slice(), total: total, desconto: desconto,
-          metodo: f.get('metodo'), status: 'aguardando_confirmacao',
+          metodo: metodoAgora, status: 'aguardando_confirmacao',
           criadoEm: new Date().toISOString()
         };
         db.pedidos.push(pedidoPendente); salvar();
@@ -5674,7 +5764,11 @@ window.PintsLarCatalogoPublico = [
           dados: { total: total, metodo: pedidoPendente.metodo,
                    itens: pedidoPendente.itens.length } });
       } else {
-        pedidoPendente.metodo = f.get('metodo'); salvar();
+        pedidoPendente.metodo = metodoAgora;
+        pedidoPendente.cliente = { nome: nomeAgora,
+          email: f.get('email'), whatsapp: f.get('whatsapp'),
+          endereco: f.get('endereco') };
+        salvar();
       }
       btn.disabled = true;
       btn.textContent = 'Gerando pagamento seguro…';
@@ -5688,7 +5782,8 @@ window.PintsLarCatalogoPublico = [
         if (!r.ok) throw new Error('http ' + r.status);
         return r.json();
       }).then(function (dados) {
-        if (!dados.url) throw new Error('sem url');
+        if (!C.urlPagamentoSegura(dados.url))
+          throw new Error('url de pagamento não oficial');
         pedidoPendente.linkPagamento = dados.url;
         db.carrinho = []; salvar(); atualizarCarrinhoTopo();
         R.registrar('pagamento_iniciado', { alvo: pedidoPendente.metodo,
@@ -5712,15 +5807,17 @@ window.PintsLarCatalogoPublico = [
   function tratarRetornoPagamento() {
     var q = new URLSearchParams(location.search);
     if (q.get('retorno') !== 'pagamento') return false;
-    var nsu = q.get('order_nsu') || '';
+    var nsu = String(q.get('order_nsu') || '').slice(0, 80);
     var pedido = db.pedidos.find(function (x) { return x.id === nsu; });
     if (pedido) {
       pedido.status = 'aguardando_confirmacao';
+      var recibo = String(q.get('receipt_url') || '');
       pedido.retornoPagamento = {
-        transactionNsu: q.get('transaction_nsu') || '',
-        slug: q.get('slug') || '',
-        captureMethod: q.get('capture_method') || '',
-        receiptUrl: q.get('receipt_url') || '',
+        transactionNsu: String(q.get('transaction_nsu') || '').slice(0, 80),
+        slug: String(q.get('slug') || '').slice(0, 80),
+        captureMethod: String(q.get('capture_method') || '').slice(0, 40),
+        // Comprovante só se for https (nada de javascript: guardado).
+        receiptUrl: /^https:\/\//i.test(recibo) ? recibo.slice(0, 500) : '',
         recebidoEm: new Date().toISOString()
       };
       salvar();
@@ -5839,11 +5936,15 @@ window.PintsLarCatalogoPublico = [
   var formNews = document.getElementById('form-newsletter');
   if (formNews) formNews.addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var email = document.getElementById('newsletter-email').value.trim();
+    var email = document.getElementById('newsletter-email').value
+      .trim().toLowerCase().slice(0, 254);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
     try {
       var lista = JSON.parse(
         localStorage.getItem('pintslar_newsletter') || '[]');
-      if (lista.indexOf(email) === -1) lista.push(email);
+      if (!Array.isArray(lista)) lista = [];
+      if (lista.indexOf(email) === -1 && lista.length < 50)
+        lista.push(email);
       localStorage.setItem('pintslar_newsletter', JSON.stringify(lista));
     } catch (e) { /* sem armazenamento: só confirma na tela */ }
     R.registrar('newsletter', { alvo: 'newsletter' }); // sem o e-mail
@@ -5908,7 +6009,11 @@ window.PintsLarCatalogoPublico = [
     else if (partes[0] === 'produto') telaProduto(partes[1]);
     else if (partes[0] === 'carrinho') telaCarrinho();
     else if (partes[0] === 'checkout') telaCheckout();
-    else if (partes[0] === 'obrigado') telaObrigado(decodeURIComponent(partes[1] || ''));
+    else if (partes[0] === 'obrigado') {
+      var idObrigado = partes[1] || '';
+      try { idObrigado = decodeURIComponent(idObrigado); } catch (e) {}
+      telaObrigado(idObrigado);
+    }
     else if (PAGINAS[partes[0]]) telaPagina(partes[0]);
     else telaVitrine();
     app.focus({ preventScroll: true });
